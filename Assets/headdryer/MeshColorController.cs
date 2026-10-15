@@ -1,28 +1,29 @@
+using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class MeshColorController : MonoBehaviour
 {
-    [Header("Heat Source")]
-    public Transform heatSource;          // take Nozzle
-    public bool isHotMode = false;        // control by DryerController 
+    [Header("Wind Sources")]
+    // 把场景里的 LeftHairdryer 和 RightHairdryer 都拖进来
+    public List<HairdryerController> dryers = new List<HairdryerController>();
 
     [Header("Effect Settings")]
-    public float baseRadius = 0.5f;       // basic radius
-    public float maxSpeedMultiplier = 3f; // closest speed
-    public float minSpeedMultiplier = 0.5f; // farest speed
-    public int updateInterval = 2;        // update per
+    public float baseRadius = 0.3f;       // 基础影响半径（米），建议调小一点
+    public float maxSpeedMultiplier = 3f; // 最近处的速度倍率
+    public float minSpeedMultiplier = 0.5f; // 最远处的速度倍率
+    public int updateInterval = 2;        // 每 N 帧更新一次
 
     [Header("Colors")]
-    public Color32 hotColor = new Color32(255, 50, 0, 255);    // hot wind 
-    public Color32 coldColor = new Color32(50, 150, 255, 255); // cold wind
-    public Color32 middleColor = new Color32(255, 255, 255, 255); // white
+    public Color32 hotColor = new Color32(255, 50, 0, 255);    // 红
+    public Color32 coldColor = new Color32(50, 150, 255, 255); // 蓝
+    public Color32 middleColor = new Color32(255, 255, 255, 255); // 白
 
     private Mesh mesh;
     private Vector3[] vertices;
     private Color32[] colors;
-    private float[] temperatures; // memorise all temperature
+    private float[] temperatures;
     private int frameCounter;
 
     void Start()
@@ -30,9 +31,9 @@ public class MeshColorController : MonoBehaviour
         var meshFilter = GetComponent<MeshFilter>();
         mesh = meshFilter.mesh;
 
-        // check mesh is readable or not
         if (!mesh.isReadable)
         {
+            UnityEngine.Debug.LogError($"Mesh on {gameObject.name} is not readable. 请在模型导入设置中勾选 Read/Write Enabled。", this);
             enabled = false;
             return;
         }
@@ -43,7 +44,7 @@ public class MeshColorController : MonoBehaviour
         colors = new Color32[vertexCount];
         temperatures = new float[vertexCount];
 
-        // initial state:all white
+        // 初始状态：温度全为 0，颜色全为白色
         for (int i = 0; i < vertexCount; i++)
         {
             temperatures[i] = 0f;
@@ -55,54 +56,56 @@ public class MeshColorController : MonoBehaviour
 
     void Update()
     {
-        if (heatSource == null || mesh == null) return;
+        if (dryers.Count == 0 || mesh == null) return;
 
         frameCounter++;
         if (frameCounter % updateInterval != 0) return;
 
-        Vector3 heatPosLocal = transform.InverseTransformPoint(heatSource.position);
         bool changed = false;
 
-        // hot +1 cold -1
-        float modeDirection = isHotMode ? 1f : -1f;
-
+        // 1. 遍历所有顶点
         for (int i = 0; i < vertices.Length; i++)
         {
-            float dist = Vector3.Distance(vertices[i], heatPosLocal);
+            float totalDeltaTemp = 0f;
+            Vector3 vertexWorldPos = transform.TransformPoint(vertices[i]);
 
-            // closer smaller faster
-            float t = Mathf.Clamp01(dist / baseRadius);
-            float influenceRadius = baseRadius * Mathf.Lerp(0.3f, 1f, t);
-            float speedMultiplier = Mathf.Lerp(maxSpeedMultiplier, minSpeedMultiplier, t);
-
-            // in influence raduis it will change
-            if (dist <= influenceRadius)
+            // 2. 计算来自所有吹风机的影响
+            foreach (var dryer in dryers)
             {
-                float intensity = 1f - (dist / influenceRadius);
+                if (dryer == null || dryer.CurrentNozzle == null) continue;
 
-                // change by the mode
-                float deltaTemp = intensity * speedMultiplier * Time.deltaTime * updateInterval * modeDirection;
+                // 计算顶点到“当前风口”（热风口或进风口）的距离
+                float dist = Vector3.Distance(vertexWorldPos, dryer.CurrentNozzle.position);
 
-                // temperature enter 1 -1
-                temperatures[i] = Mathf.Clamp(temperatures[i] + deltaTemp, -1f, 1f);
+                float t = Mathf.Clamp01(dist / baseRadius);
+                float influenceRadius = baseRadius * Mathf.Lerp(0.3f, 1f, t);
+                float speedMultiplier = Mathf.Lerp(maxSpeedMultiplier, minSpeedMultiplier, t);
+
+                if (dist <= influenceRadius)
+                {
+                    float intensity = 1f - (dist / influenceRadius);
+
+                    // 热风增加温度，冷风减少温度
+                    float direction = dryer.IsHot ? 1f : -1f;
+                    totalDeltaTemp += intensity * speedMultiplier * direction;
+                }
             }
 
-            // coloe final
+            // 3. 应用温度变化
+            if (Mathf.Abs(totalDeltaTemp) > 0.001f)
+            {
+                temperatures[i] = Mathf.Clamp(temperatures[i] + totalDeltaTemp * Time.deltaTime * updateInterval, -1f, 1f);
+            }
+
+            // 4. 根据温度计算颜色
             float currentTemp = temperatures[i];
             Color32 targetColor;
 
             if (currentTemp >= 0f)
-            {
-                // temperature 1 → 0，color red → white
                 targetColor = Color32.Lerp(middleColor, hotColor, currentTemp);
-            }
             else
-            {
-                // temperature 0 → -1，color white → blue
                 targetColor = Color32.Lerp(middleColor, coldColor, -currentTemp);
-            }
 
-            // if change update
             if (!ColorsEqual(colors[i], targetColor))
             {
                 colors[i] = targetColor;
@@ -119,10 +122,5 @@ public class MeshColorController : MonoBehaviour
     bool ColorsEqual(Color32 a, Color32 b)
     {
         return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a;
-    }
-
-    public void SetHotMode(bool hot)
-    {
-        isHotMode = hot;
     }
 }
