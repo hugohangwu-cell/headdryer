@@ -10,24 +10,22 @@ public class HairWindController : MonoBehaviour
 
     [Header("Wind Settings")]
     public float influenceRadius = 0.4f;
-    public float windStrength = 0.06f;
+    public float windStrength = 0.15f;    // wind strngth
     public float waveSpeed = 12f;
-    public float waveAmplitude = 0.02f;
+    public float waveAmplitude = 0.008f;  // move wave
     public float smoothness = 8f;
     public int updateInterval = 2;
 
-    [Header("Ocean Wave Breaker (打破海浪效应)")]
-    [Tooltip("让不同顶点的风力大小产生差异，制造一绺一绺的感觉")]
-    public float clumpVariation = 0.5f;
-    [Tooltip("头发根部的固定程度。0=根部也乱动，1=根部完全不动")]
+    [Header("Ocean Wave Breaker")]
+    public float clumpVariation = 0.3f;
     [Range(0f, 1f)]
-    public float rootStiffness = 0.8f;
+    public float rootStiffness = 0.9f;   // strenghth
 
     private Mesh mesh;
     private Vector3[] baseVertices;
     private Vector3[] currentVertices;
-    private float[] vertexNoise; // 每个顶点专属的随机值
-    private float[] vertexHeight; // 每个顶点在模型本地空间的高度（假设Y轴向上）
+    private float[] vertexNoise;
+    private float[] vertexHeight;
     private int frameCounter;
 
     void Start()
@@ -37,7 +35,7 @@ public class HairWindController : MonoBehaviour
 
         if (!mesh.isReadable)
         {
-            UnityEngine.Debug.LogError($"头发 Mesh 不可读！请在导入设置勾选 Read/Write Enabled。", this);
+            UnityEngine.Debug.LogError($"hair Mesh unreadable！", this);
             enabled = false;
             return;
         }
@@ -48,21 +46,16 @@ public class HairWindController : MonoBehaviour
         vertexHeight = new float[baseVertices.Length];
         System.Array.Copy(baseVertices, currentVertices, baseVertices.Length);
 
-        // 预计算每个顶点的随机噪声和高度
         float minY = float.MaxValue;
         float maxY = float.MinValue;
 
         for (int i = 0; i < baseVertices.Length; i++)
         {
-            // 使用 Perlin 噪声产生平滑的随机值，让相邻的顶点稍微有些差异
-            // 乘以10是为了让噪声频率变高，产生“一绺一绺”的效果
             vertexNoise[i] = Mathf.PerlinNoise(baseVertices[i].x * 15f, baseVertices[i].z * 15f);
-
             if (baseVertices[i].y < minY) minY = baseVertices[i].y;
             if (baseVertices[i].y > maxY) maxY = baseVertices[i].y;
         }
 
-        // 归一化高度 (0 = 发根, 1 = 发梢)
         float heightRange = Mathf.Max(maxY - minY, 0.001f);
         for (int i = 0; i < baseVertices.Length; i++)
         {
@@ -84,12 +77,8 @@ public class HairWindController : MonoBehaviour
         {
             Vector3 vertexWorldPos = transform.TransformPoint(baseVertices[i]);
 
-            // 【核心修改1】计算每个顶点的固定权重：
-            // 1. 用 vertexNoise 让不同的“发绺”风力不同，打破海浪
-            // 2. 用 vertexHeight 让根部固定（高度0），发梢自由（高度1）
-            float clumpWeight = Mathf.Lerp(1f - clumpVariation, 1f + clumpVariation, vertexNoise[i]);
+            // smooth
             float heightWeight = Mathf.Lerp(1f - rootStiffness, 1f, vertexHeight[i]);
-            float totalVertexWeight = clumpWeight * heightWeight;
 
             Vector3 totalWindOffset = Vector3.zero;
 
@@ -102,20 +91,30 @@ public class HairWindController : MonoBehaviour
 
                 if (dist <= influenceRadius)
                 {
+                    // closer stronger
                     float strength = 1f - (dist / influenceRadius);
+                    strength = strength * strength; 
 
                     Vector3 windDirWorld;
                     if (dryer.IsHot)
-                        windDirWorld = (vertexWorldPos - nozzleWorldPos).normalized; // 吹开
+                    {
+                        // hot wind
+                        windDirWorld = (vertexWorldPos - nozzleWorldPos).normalized;
+                    }
                     else
-                        windDirWorld = (nozzleWorldPos - vertexWorldPos).normalized; // 吸过去
+                    {
+                        // cold wind
+                        windDirWorld = (nozzleWorldPos - vertexWorldPos).normalized;
+                    }
 
                     Vector3 windDirLocal = transform.InverseTransformDirection(windDirWorld);
 
-                    // 基础风力位移
-                    Vector3 windOffset = windDirLocal * (windStrength * strength);
+                    
+                    
+                    float clumpFactor = Mathf.Lerp(0.8f, 1.2f, vertexNoise[i]);
+                    Vector3 windOffset = windDirLocal * (windStrength * strength * clumpFactor);
 
-                    // 【核心修改2】波形加入 vertexNoise，让不同的发绺以不同频率摆动
+                    
                     float phaseOffset = vertexNoise[i] * Mathf.PI * 2f;
                     Vector3 waveOffset = new Vector3(
                         Mathf.Sin(time + phaseOffset) * waveAmplitude,
@@ -123,8 +122,7 @@ public class HairWindController : MonoBehaviour
                         Mathf.Sin(time * 0.5f + phaseOffset) * waveAmplitude
                     ) * strength;
 
-                    // 把风力、波浪、顶点独立权重乘在一起
-                    totalWindOffset += (windOffset + waveOffset) * totalVertexWeight;
+                    totalWindOffset += (windOffset + waveOffset) * heightWeight;
                 }
             }
 

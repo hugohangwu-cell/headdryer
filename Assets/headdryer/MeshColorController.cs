@@ -6,77 +6,54 @@ using UnityEngine;
 public class MeshColorController : MonoBehaviour
 {
     [Header("Wind Sources")]
-    // take all hairdryer
     public List<HairdryerController> dryers = new List<HairdryerController>();
 
     [Header("Effect Settings")]
-    public float baseRadius = 0.3f;       // basic influence raduis
-    public float maxSpeedMultiplier = 3f; // closest speed
-    public float minSpeedMultiplier = 0.5f; // farest speed
-    public int updateInterval = 2;        // update
-
-    [Header("Colors")]
-    public Color32 hotColor = new Color32(255, 50, 0, 255);    
-    public Color32 coldColor = new Color32(50, 150, 255, 255); 
-    public Color32 middleColor = new Color32(255, 255, 255, 255); 
+    public float baseRadius = 0.3f;
+    public float maxSpeedMultiplier = 5f; // 混合速度
+    public float minSpeedMultiplier = 1f;
+    public int updateInterval = 1;        // 建议改为1，因为颜色混合需要更顺滑
 
     private Mesh mesh;
     private Vector3[] vertices;
     private Color32[] colors;
-    private float[] temperatures;
     private int frameCounter;
 
     void Start()
     {
-        var meshFilter = GetComponent<MeshFilter>();
-        mesh = meshFilter.mesh;
-
-        if (!mesh.isReadable)
-        {
-            UnityEngine.Debug.LogError($"Mesh on {gameObject.name} is not readable. ", this);
-            enabled = false;
-            return;
-        }
+        mesh = GetComponent<MeshFilter>().mesh;
+        if (!mesh.isReadable) { UnityEngine.Debug.LogError("Mesh不可读！", this); enabled = false; return; }
 
         vertices = mesh.vertices;
         int vertexCount = vertices.Length;
 
+        // 初始颜色：全白
         colors = new Color32[vertexCount];
-        temperatures = new float[vertexCount];
-
-        // initial white 0 temperature
-        for (int i = 0; i < vertexCount; i++)
-        {
-            temperatures[i] = 0f;
-            colors[i] = middleColor;
-        }
-
+        for (int i = 0; i < vertexCount; i++) colors[i] = new Color32(255, 255, 255, 255);
         mesh.colors32 = colors;
     }
 
     void Update()
     {
         if (dryers.Count == 0 || mesh == null) return;
-
         frameCounter++;
         if (frameCounter % updateInterval != 0) return;
 
         bool changed = false;
 
-        // 1. freache all points
         for (int i = 0; i < vertices.Length; i++)
         {
-            float totalDeltaTemp = 0f;
             Vector3 vertexWorldPos = transform.TransformPoint(vertices[i]);
 
-            // 2. calculate iinfluence from the wind
+            // 每一帧开始，我们找出所有吹向该顶点的风，并计算它们混合后的目标颜色和强度
+            float totalInfluence = 0f;
+            Color mixedColor = new Color(0, 0, 0, 0); // 用于累积颜色
+
             foreach (var dryer in dryers)
             {
                 if (dryer == null || dryer.CurrentNozzle == null) continue;
 
-                // calculate distance
                 float dist = Vector3.Distance(vertexWorldPos, dryer.CurrentNozzle.position);
-
                 float t = Mathf.Clamp01(dist / baseRadius);
                 float influenceRadius = baseRadius * Mathf.Lerp(0.3f, 1f, t);
                 float speedMultiplier = Mathf.Lerp(maxSpeedMultiplier, minSpeedMultiplier, t);
@@ -84,31 +61,27 @@ public class MeshColorController : MonoBehaviour
                 if (dist <= influenceRadius)
                 {
                     float intensity = 1f - (dist / influenceRadius);
+                    intensity = intensity * intensity; // 越近越强
 
-                    // hot add temperature cold reduce
-                    float direction = dryer.IsHot ? 1f : -1f;
-                    totalDeltaTemp += intensity * speedMultiplier * direction;
+                    // 选择当前吹风机的颜色
+                    Color targetColor = dryer.IsHot ? dryer.hotColor : dryer.coldColor;
+
+                    // 叠加颜色（简单加权平均）
+                    mixedColor += targetColor * intensity;
+                    totalInfluence += intensity;
                 }
             }
 
-            // 3. apply change from wind
-            if (Mathf.Abs(totalDeltaTemp) > 0.001f)
+            // 如果有风影响到了这个顶点
+            if (totalInfluence > 0.001f)
             {
-                temperatures[i] = Mathf.Clamp(temperatures[i] + totalDeltaTemp * Time.deltaTime * updateInterval, -1f, 1f);
-            }
+                // 归一化混合颜色
+                mixedColor /= totalInfluence;
+                // 根据总风力决定混合速度
+                float blendFactor = Mathf.Clamp01(totalInfluence * Time.deltaTime * maxSpeedMultiplier);
 
-            // 4. calculate color
-            float currentTemp = temperatures[i];
-            Color32 targetColor;
-
-            if (currentTemp >= 0f)
-                targetColor = Color32.Lerp(middleColor, hotColor, currentTemp);
-            else
-                targetColor = Color32.Lerp(middleColor, coldColor, -currentTemp);
-
-            if (!ColorsEqual(colors[i], targetColor))
-            {
-                colors[i] = targetColor;
+                // 当前颜色向混合颜色插值
+                colors[i] = Color32.Lerp(colors[i], mixedColor, blendFactor);
                 changed = true;
             }
         }
@@ -117,10 +90,5 @@ public class MeshColorController : MonoBehaviour
         {
             mesh.colors32 = colors;
         }
-    }
-
-    bool ColorsEqual(Color32 a, Color32 b)
-    {
-        return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a;
     }
 }
