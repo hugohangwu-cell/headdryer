@@ -5991,11 +5991,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6275428917329009977, guid: 926cca285c2783241b76c8c2138a96be, type: 3}
   m_PrefabInstance: {fileID: 297421012}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &298379181 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7484262557820887948, guid: a7680a4b97625f14b9f9c91b171cb785, type: 3}
-  m_PrefabInstance: {fileID: 1887147571}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &298891074
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7066,7 +7061,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8806329115733545878, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.79
+      value: 2.6
       objectReference: {fileID: 0}
     - target: {fileID: 8806329115733545878, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7717,31 +7712,31 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 298379181}
+    m_TransformParent: {fileID: 519175326}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.022727272
+      value: 2.2727273
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.022727277
+      value: 2.2727275
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.022727277
+      value: 2.2727275
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.0004318194
+      value: 0.04318194
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0017045402
+      value: -0.17
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.042840905
+      value: -5.49
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7749,7 +7744,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.00000008940697
+      value: 0.00000005960465
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
       propertyPath: m_LocalRotation.y
@@ -8268,6 +8263,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5607575546356429938, guid: f64706d8c7a5a20458f85b0b3b1cdcee, type: 3}
   m_PrefabInstance: {fileID: 518898380}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &519175326 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8879528566716807029, guid: a7680a4b97625f14b9f9c91b171cb785, type: 3}
+  m_PrefabInstance: {fileID: 1887147571}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &565439420
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8686,6 +8686,8 @@ MonoBehaviour:
   colorMenuUI: {fileID: 2080504139}
   hotColorPanel: {fileID: 2143641396}
   coldColorPanel: {fileID: 335822660}
+  menuDistance: 0.5
+  menuVerticalOffset: -0.1
   isHotMode: 1
   hotColor: {r: 1, g: 0.2, b: 0, a: 1}
   coldColor: {r: 0.2, g: 0.6, b: 1, a: 1}
@@ -9612,6 +9614,8 @@ MonoBehaviour:
   colorMenuUI: {fileID: 2007234274}
   hotColorPanel: {fileID: 734559842}
   coldColorPanel: {fileID: 677137719}
+  menuDistance: 0.5
+  menuVerticalOffset: -0.1
   isHotMode: 1
   hotColor: {r: 1, g: 0.2, b: 0, a: 1}
   coldColor: {r: 0.2, g: 0.6, b: 1, a: 1}
@@ -22802,11 +22806,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Animated Woman
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: a7680a4b97625f14b9f9c91b171cb785, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: a85758e5d56a7af46bf8c9df155d67ad, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7484262557820887948, guid: a7680a4b97625f14b9f9c91b171cb785, type: 3}
-      insertIndex: -1
+    - targetCorrespondingSourceObject: {fileID: 8879528566716807029, guid: a7680a4b97625f14b9f9c91b171cb785, type: 3}
+      insertIndex: 0
       addedObject: {fileID: 1121814484}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a7680a4b97625f14b9f9c91b171cb785, type: 3}
