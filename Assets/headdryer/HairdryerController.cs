@@ -112,15 +112,26 @@ public class HairdryerController : MonoBehaviour
 
             if (open)
             {
-                // 【关键修正3】打开时，把菜单定位在手柄前方合适的位置，并面向玩家
-                Vector3 spawnPos = transform.position + transform.forward * menuDistance;
-                spawnPos += transform.up * menuVerticalOffset; // 稍微往下放一点
+                // 获取玩家头部（摄像机）的位置和朝向
+                Transform head = Camera.main.transform;
+
+                // 把菜单放在手柄前方一点，但朝向完全基于玩家的视线
+                Vector3 spawnPos = transform.position + head.forward * menuDistance;
+                spawnPos += Vector3.up * menuVerticalOffset; // 世界空间向下偏移，不再用手柄的up
+
                 colorMenuUI.transform.position = spawnPos;
 
-                // 让菜单面向玩家（通过主摄像机判断玩家头部位置）
-                Transform head = Camera.main.transform;
-                colorMenuUI.transform.LookAt(head);
-                colorMenuUI.transform.Rotate(0, 180, 0); // 修正 Canvas 朝向
+                // 计算菜单到玩家的方向（忽略Y轴，避免菜单前后倾斜）
+                Vector3 lookDir = colorMenuUI.transform.position - head.position;
+                lookDir.y = 0; // 强制水平朝向
+
+                if (lookDir != Vector3.zero)
+                {
+                    // 让菜单正面朝向玩家
+                    colorMenuUI.transform.rotation = Quaternion.LookRotation(lookDir);
+                    // Canvas 的正面通常背对摄像机，所以旋转180度修正
+                    colorMenuUI.transform.Rotate(0, 180, 0);
+                }
 
                 UpdateMenuUI();
             }
