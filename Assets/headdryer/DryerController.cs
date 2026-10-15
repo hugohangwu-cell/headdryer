@@ -1,23 +1,41 @@
+using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.XR;
 
 public class DryerController : MonoBehaviour
 {
-    public MeshColorController meshCtrl; // take TargetModel
+    [Header("Target Models")]
+    //list to the model
+    public List<MeshColorController> meshCtrls = new List<MeshColorController>();
+
+    [Header("Particle Effects")]
+    public ParticleSystem hotParticles;  // red wind particle
+    public ParticleSystem coldParticles; // blue wind particle
 
     private InputDevice leftHand;
     private InputDevice rightHand;
-
-    // memorize state of the trigger
     private bool leftTriggerPressedLastFrame = false;
     private bool rightTriggerPressedLastFrame = false;
 
+    void Awake()
+    {
+        // stop all the particle
+        if (hotParticles != null) hotParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (coldParticles != null) coldParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+    }
+
+    void Start()
+    {
+        // initial particle
+        UpdateParticleEffects();
+    }
+
     void Update()
     {
-        if (meshCtrl == null) return;
+        if (meshCtrls.Count == 0) return;
 
-        // initial left and right
+        // initial left right
         if (!leftHand.isValid)
             leftHand = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
         if (!rightHand.isValid)
@@ -26,33 +44,51 @@ public class DryerController : MonoBehaviour
         bool leftPressed = false;
         bool rightPressed = false;
 
-        // read valid
         if (leftHand.isValid)
             leftHand.TryGetFeatureValue(CommonUsages.triggerButton, out leftPressed);
-
         if (rightHand.isValid)
             rightHand.TryGetFeatureValue(CommonUsages.triggerButton, out rightPressed);
 
-        // check press or not
+        // check trigger
         bool toggleMode = false;
+        if (leftPressed && !leftTriggerPressedLastFrame) toggleMode = true;
+        if (rightPressed && !rightTriggerPressedLastFrame) toggleMode = true;
 
-        if (leftPressed && !leftTriggerPressedLastFrame)
-            toggleMode = true;  // left press
-
-        if (rightPressed && !rightTriggerPressedLastFrame)
-            toggleMode = true;  // right press
-
-        // change the mode
         if (toggleMode)
         {
-       
-            meshCtrl.SetHotMode(!meshCtrl.isHotMode);
+            // get mode
+            bool newHotMode = !meshCtrls[0].isHotMode;
 
-            UnityEngine.Debug.Log($"mode change: {(meshCtrl.isHotMode ? "hot wind" : "cold wind")}");
+            // foreach list
+            foreach (var ctrl in meshCtrls)
+            {
+                ctrl.SetHotMode(newHotMode);
+            }
+
+            // change particle
+            UpdateParticleEffects();
+
+            UnityEngine.Debug.Log($"模式已切换: {(newHotMode ? "热风 (红)" : "冷风 (蓝)")}");
         }
 
-        // memorise state
         leftTriggerPressedLastFrame = leftPressed;
         rightTriggerPressedLastFrame = rightPressed;
+    }
+
+    void UpdateParticleEffects()
+    {
+        // check hot or cold
+        bool isHot = meshCtrls.Count > 0 && meshCtrls[0].isHotMode;
+
+        if (isHot)
+        {
+            if (coldParticles != null) coldParticles.Stop();
+            if (hotParticles != null) hotParticles.Play();
+        }
+        else
+        {
+            if (hotParticles != null) hotParticles.Stop();
+            if (coldParticles != null) coldParticles.Play();
+        }
     }
 }
