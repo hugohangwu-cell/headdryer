@@ -18,6 +18,10 @@ public class HairdryerController : MonoBehaviour
     public GameObject hotColorPanel;     // 热风调色面板
     public GameObject coldColorPanel;    // 冷风调色面板
 
+    [Header("Menu Settings")]
+    public float menuDistance = 0.5f;    // 菜单出现在手柄前方多远（米）
+    public float menuVerticalOffset = -0.1f; // 菜单稍微向下偏移，方便看
+
     [Header("State")]
     public bool isHotMode = false;
 
@@ -32,6 +36,7 @@ public class HairdryerController : MonoBehaviour
     private bool triggerPressedLastFrame = false;
     private float triggerHoldTime = 0f;
     private bool isMenuOpen = false;
+    private bool menuActionTriggered = false; // 防止长按一直触发开/关
     private Quaternion initialRootRotation;
 
     void Start()
@@ -42,7 +47,13 @@ public class HairdryerController : MonoBehaviour
 
         UpdateParticleColors();
         SetMode(false); // 默认冷风
-        if (colorMenuUI != null) colorMenuUI.SetActive(false); // 开局隐藏菜单
+
+        // 【关键修正1】让菜单脱离手柄，成为场景中独立存在的物体
+        if (colorMenuUI != null)
+        {
+            colorMenuUI.transform.SetParent(null); // 解除父子关系
+            colorMenuUI.SetActive(false);          // 开局隐藏
+        }
     }
 
     void Update()
@@ -56,18 +67,22 @@ public class HairdryerController : MonoBehaviour
             if (pressed && !triggerPressedLastFrame) // 按下瞬间
             {
                 triggerHoldTime = 0f;
+                menuActionTriggered = false;
             }
             else if (pressed && triggerPressedLastFrame) // 持续按住
             {
                 triggerHoldTime += Time.deltaTime;
-                if (triggerHoldTime > 0.5f && !isMenuOpen) // 长按 0.5 秒开菜单
+
+                // 长按 0.5 秒触发开/关菜单
+                if (triggerHoldTime > 0.5f && !menuActionTriggered)
                 {
-                    ToggleMenu(true);
+                    menuActionTriggered = true;
+                    ToggleMenu(!isMenuOpen); // 开着就关，关着就开
                 }
             }
             else if (!pressed && triggerPressedLastFrame) // 松开瞬间
             {
-                // 短按且菜单未开，才切换模式
+                // 如果没到长按时间，且菜单没开，则是短按，切换模式
                 if (triggerHoldTime < 0.5f && !isMenuOpen)
                 {
                     SetMode(!isHotMode);
@@ -76,18 +91,42 @@ public class HairdryerController : MonoBehaviour
             }
             triggerPressedLastFrame = pressed;
         }
+
+        // 【关键修正2】增加 B 键 / Y 键快捷关闭菜单的功能
+        if (handDevice.TryGetFeatureValue(CommonUsages.secondaryButton, out bool secondaryPressed))
+        {
+            if (secondaryPressed && isMenuOpen)
+            {
+                ToggleMenu(false);
+            }
+        }
     }
 
     void ToggleMenu(bool open)
     {
         isMenuOpen = open;
-        if (colorMenuUI != null) colorMenuUI.SetActive(open);
 
-        // 打开菜单时，根据当前模式显示对应面板
-        if (open) UpdateMenuUI();
+        if (colorMenuUI != null)
+        {
+            colorMenuUI.SetActive(open);
+
+            if (open)
+            {
+                // 【关键修正3】打开时，把菜单定位在手柄前方合适的位置，并面向玩家
+                Vector3 spawnPos = transform.position + transform.forward * menuDistance;
+                spawnPos += transform.up * menuVerticalOffset; // 稍微往下放一点
+                colorMenuUI.transform.position = spawnPos;
+
+                // 让菜单面向玩家（通过主摄像机判断玩家头部位置）
+                Transform head = Camera.main.transform;
+                colorMenuUI.transform.LookAt(head);
+                colorMenuUI.transform.Rotate(0, 180, 0); // 修正 Canvas 朝向
+
+                UpdateMenuUI();
+            }
+        }
     }
 
-    // 新增方法：根据冷热模式更新 UI 面板
     void UpdateMenuUI()
     {
         if (hotColorPanel != null) hotColorPanel.SetActive(isHotMode);
@@ -111,7 +150,6 @@ public class HairdryerController : MonoBehaviour
             if (coldParticles != null) coldParticles.Play();
         }
 
-        // 如果菜单当前开着，切换模式时也要把面板跟着换掉
         if (isMenuOpen) UpdateMenuUI();
     }
 
