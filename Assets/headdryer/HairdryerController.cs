@@ -83,6 +83,6 @@ public class HairdryerController : MonoBehaviour
             if (coldParticles != null) coldParticles.Play();
         }
 
-        UnityEngine.Debug.Log($"{gameObject.name} 切换为: {(hot ? "热风 (出风口)" : "冷风 (进风口)")}");
+        UnityEngine.Debug.Log($"{gameObject.name} change: {(hot ? "hott wind" : "cold wind")}");
     }
 }

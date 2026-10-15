@@ -17269,6 +17269,127 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 908128896}
   m_CullTransparentMesh: 1
+--- !u!1001 &914028133
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.28407
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.196
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.87
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1aafb5756f7a98140b4aa08cd3bf1f24, type: 2}
+    - target: {fileID: 919132149155446097, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      propertyPath: m_Name
+      value: hair
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 914028136}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 914028135}
+  m_SourcePrefab: {fileID: 100100000, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+--- !u!1 &914028134 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1011ba64b5128c14fb6bcfc64581a913, type: 3}
+  m_PrefabInstance: {fileID: 914028133}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &914028135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914028134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb2403b2ca0605145b86713a335937f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeshColorController
+  dryers:
+  - {fileID: 693274525}
+  - {fileID: 8082471361860586652}
+  baseRadius: 0.3
+  maxSpeedMultiplier: 3
+  minSpeedMultiplier: 0.5
+  updateInterval: 2
+  hotColor:
+    serializedVersion: 2
+    rgba: 4278203135
+  coldColor:
+    serializedVersion: 2
+    rgba: 4294940210
+  middleColor:
+    serializedVersion: 2
+    rgba: 4294967295
+--- !u!114 &914028136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914028134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d954eee9d1c5cc41b960a09deaa4c6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HairWindController
+  dryers:
+  - {fileID: 693274525}
+  - {fileID: 8082471361860586652}
+  influenceRadius: 0.4
+  windStrength: 0.06
+  waveSpeed: 12
+  waveAmplitude: 0.02
+  smoothness: 8
+  updateInterval: 2
 --- !u!1 &915057045
 GameObject:
   m_ObjectHideFlags: 0
@@ -38582,3 +38703,4 @@ SceneRoots:
   - {fileID: 1825945902}
   - {fileID: 1986208225}
   - {fileID: 1541513036}
+  - {fileID: 914028133}

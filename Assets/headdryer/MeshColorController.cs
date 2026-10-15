@@ -33,7 +33,7 @@ public class MeshColorController : MonoBehaviour
 
         if (!mesh.isReadable)
         {
-            UnityEngine.Debug.LogError($"Mesh on {gameObject.name} is not readable. 请在模型导入设置中勾选 Read/Write Enabled。", this);
+            UnityEngine.Debug.LogError($"Mesh on {gameObject.name} is not readable. ", this);
             enabled = false;
             return;
         }
