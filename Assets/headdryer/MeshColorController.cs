@@ -5,24 +5,24 @@ using UnityEngine;
 public class MeshColorController : MonoBehaviour
 {
     [Header("Heat Source")]
-    public Transform heatSource;          // 把 Nozzle 空物体拖进来
-    public bool isHotMode = false;        // 由 DryerController 控制
+    public Transform heatSource;          // take Nozzle
+    public bool isHotMode = false;        // control by DryerController 
 
     [Header("Effect Settings")]
-    public float baseRadius = 0.5f;       // 基础影响半径（米）
-    public float maxSpeedMultiplier = 3f; // 最近处的速度倍率
-    public float minSpeedMultiplier = 0.5f; // 最远处的速度倍率
-    public float recoverySpeed = 0.5f;    // 离开热源后的恢复速度
-    public int updateInterval = 2;        // 每 N 帧更新一次，提高性能
+    public float baseRadius = 0.5f;       // basic radius
+    public float maxSpeedMultiplier = 3f; // closest speed
+    public float minSpeedMultiplier = 0.5f; // farest speed
+    public int updateInterval = 2;        // update per
 
     [Header("Colors")]
-    public Color32 hotColor = new Color32(255, 50, 0, 255);   // 热风 → 红
-    public Color32 coldColor = new Color32(50, 150, 255, 255); // 冷风 → 蓝
+    public Color32 hotColor = new Color32(255, 50, 0, 255);    // hot wind 
+    public Color32 coldColor = new Color32(50, 150, 255, 255); // cold wind
+    public Color32 middleColor = new Color32(255, 255, 255, 255); // white
 
     private Mesh mesh;
     private Vector3[] vertices;
     private Color32[] colors;
-    private Color32[] baseColors;
+    private float[] temperatures; // memorise all temperature
     private int frameCounter;
 
     void Start()
@@ -30,10 +30,9 @@ public class MeshColorController : MonoBehaviour
         var meshFilter = GetComponent<MeshFilter>();
         mesh = meshFilter.mesh;
 
-        // 检查 Mesh 是否可读
+        // check mesh is readable or not
         if (!mesh.isReadable)
         {
-            UnityEngine.Debug.LogError($"Mesh on {gameObject.name} is not readable. 请在模型导入设置中勾选 Read/Write Enabled。", this);
             enabled = false;
             return;
         }
@@ -41,21 +40,16 @@ public class MeshColorController : MonoBehaviour
         vertices = mesh.vertices;
         int vertexCount = vertices.Length;
 
-        // 获取或生成基准顶点色
-        var originalColors = mesh.colors32;
-        if (originalColors != null && originalColors.Length == vertexCount)
+        colors = new Color32[vertexCount];
+        temperatures = new float[vertexCount];
+
+        // initial state:all white
+        for (int i = 0; i < vertexCount; i++)
         {
-            baseColors = originalColors;
-        }
-        else
-        {
-            baseColors = new Color32[vertexCount];
-            for (int i = 0; i < vertexCount; i++)
-                baseColors[i] = new Color32(255, 255, 255, 255);
+            temperatures[i] = 0f;
+            colors[i] = middleColor;
         }
 
-        colors = new Color32[vertexCount];
-        System.Array.Copy(baseColors, colors, vertexCount);
         mesh.colors32 = colors;
     }
 
@@ -69,38 +63,50 @@ public class MeshColorController : MonoBehaviour
         Vector3 heatPosLocal = transform.InverseTransformPoint(heatSource.position);
         bool changed = false;
 
+        // hot +1 cold -1
+        float modeDirection = isHotMode ? 1f : -1f;
+
         for (int i = 0; i < vertices.Length; i++)
         {
             float dist = Vector3.Distance(vertices[i], heatPosLocal);
 
-            // 距离越近，影响半径越小，速度越快
+            // closer smaller faster
             float t = Mathf.Clamp01(dist / baseRadius);
             float influenceRadius = baseRadius * Mathf.Lerp(0.3f, 1f, t);
             float speedMultiplier = Mathf.Lerp(maxSpeedMultiplier, minSpeedMultiplier, t);
 
+            // in influence raduis it will change
             if (dist <= influenceRadius)
             {
                 float intensity = 1f - (dist / influenceRadius);
-                Color32 target = isHotMode ? hotColor : coldColor;
-                float lerpFactor = Mathf.Clamp01(intensity * speedMultiplier * Time.deltaTime * updateInterval);
-                Color32 newColor = Color32.Lerp(colors[i], target, lerpFactor);
 
-                if (!ColorsEqual(colors[i], newColor))
-                {
-                    colors[i] = newColor;
-                    changed = true;
-                }
+                // change by the mode
+                float deltaTemp = intensity * speedMultiplier * Time.deltaTime * updateInterval * modeDirection;
+
+                // temperature enter 1 -1
+                temperatures[i] = Mathf.Clamp(temperatures[i] + deltaTemp, -1f, 1f);
+            }
+
+            // coloe final
+            float currentTemp = temperatures[i];
+            Color32 targetColor;
+
+            if (currentTemp >= 0f)
+            {
+                // temperature 1 → 0，color red → white
+                targetColor = Color32.Lerp(middleColor, hotColor, currentTemp);
             }
             else
             {
-                // 恢复基准色
-                float lerpFactor = Mathf.Clamp01(recoverySpeed * Time.deltaTime * updateInterval);
-                Color32 newColor = Color32.Lerp(colors[i], baseColors[i], lerpFactor);
-                if (!ColorsEqual(colors[i], newColor))
-                {
-                    colors[i] = newColor;
-                    changed = true;
-                }
+                // temperature 0 → -1，color white → blue
+                targetColor = Color32.Lerp(middleColor, coldColor, -currentTemp);
+            }
+
+            // if change update
+            if (!ColorsEqual(colors[i], targetColor))
+            {
+                colors[i] = targetColor;
+                changed = true;
             }
         }
 

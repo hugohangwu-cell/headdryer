@@ -1,18 +1,23 @@
+using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.XR;
 
 public class DryerController : MonoBehaviour
 {
-    public MeshColorController meshCtrl; // 把 TargetModel 拖进来
+    public MeshColorController meshCtrl; // take TargetModel
 
     private InputDevice leftHand;
     private InputDevice rightHand;
+
+    // memorize state of the trigger
+    private bool leftTriggerPressedLastFrame = false;
+    private bool rightTriggerPressedLastFrame = false;
 
     void Update()
     {
         if (meshCtrl == null) return;
 
-        // 初始化左右手设备
+        // initial left and right
         if (!leftHand.isValid)
             leftHand = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
         if (!rightHand.isValid)
@@ -21,15 +26,33 @@ public class DryerController : MonoBehaviour
         bool leftPressed = false;
         bool rightPressed = false;
 
-        // 检查左手扳机
+        // read valid
         if (leftHand.isValid)
             leftHand.TryGetFeatureValue(CommonUsages.triggerButton, out leftPressed);
 
-        // 检查右手扳机
         if (rightHand.isValid)
             rightHand.TryGetFeatureValue(CommonUsages.triggerButton, out rightPressed);
 
-        // 只要任意一只手按下扳机，就开启热风（反之松开则是冷风）
-        meshCtrl.SetHotMode(leftPressed || rightPressed);
+        // check press or not
+        bool toggleMode = false;
+
+        if (leftPressed && !leftTriggerPressedLastFrame)
+            toggleMode = true;  // left press
+
+        if (rightPressed && !rightTriggerPressedLastFrame)
+            toggleMode = true;  // right press
+
+        // change the mode
+        if (toggleMode)
+        {
+       
+            meshCtrl.SetHotMode(!meshCtrl.isHotMode);
+
+            UnityEngine.Debug.Log($"mode change: {(meshCtrl.isHotMode ? "hot wind" : "cold wind")}");
+        }
+
+        // memorise state
+        leftTriggerPressedLastFrame = leftPressed;
+        rightTriggerPressedLastFrame = rightPressed;
     }
 }
