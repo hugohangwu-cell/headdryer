@@ -3702,9 +3702,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ParticleSystem_Stop_m2D8D4967496EF0F5BFE
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ParticleSystem_Play_mD943E601BFE16CB9BB5D1F5E6AED5C36F5F11EF5 (ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioSource_PlayOneShot_mF6FE95C58996B38EF6E7F7482F95F5E15E0AB30B (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___0_clip, float ___1_volumeScale, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* AudioSource_get_clip_m4F5027066F9FC44B44192713142B0C277BB418FE (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537 (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioSource_set_clip_mFF441895E274286C88D9C75ED5CA1B1B39528D70 (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioSource_Play_m95DF07111C61D0E0F00257A00384D31531D590C3 (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR MainModule_tC7ECD8330C14B0808478A748048988A6085CE2A9 ParticleSystem_get_main_mD86DFCD96150E2CE760CD2F37052BB3BCA33C189 (ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR MinMaxGradient_tFF31B8EC2855D0074AB86E8B37BEA6609070AC69 MinMaxGradient_op_Implicit_mAA6154D6644E72BBA49EB34DC957538EE929DE02 (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_color, const RuntimeMethod* method) ;
@@ -6169,7 +6169,7 @@ IL_00f1:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:214>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:215>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_31 = __this->___audioSource;
 		NullCheck(L_31);
 		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_32;
@@ -6178,43 +6178,46 @@ IL_00f1:
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_34;
 		L_34 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_32, L_33, NULL);
-		if (L_34)
+		if (!L_34)
 		{
-			goto IL_0127;
+			goto IL_0142;
 		}
 	}
 	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:217>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_35 = __this->___audioSource;
 		NullCheck(L_35);
-		bool L_36;
-		L_36 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_35, NULL);
-		if (L_36)
+		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_35, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:218>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_36 = __this->___audioSource;
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_37 = __this->___loopClip;
+		NullCheck(L_36);
+		AudioSource_set_clip_mFF441895E274286C88D9C75ED5CA1B1B39528D70(L_36, L_37, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:219>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_38 = __this->___audioSource;
+		NullCheck(L_38);
+		AudioSource_set_loop_m834A590939D8456008C0F897FD80B0ECFFB7FE56(L_38, (bool)1, NULL);
+	}
+
+IL_0142:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:222>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_39 = __this->___audioSource;
+		NullCheck(L_39);
+		bool L_40;
+		L_40 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_39, NULL);
+		if (L_40)
 		{
 			goto IL_01a5;
 		}
 	}
-
-IL_0127:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:216>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_37 = __this->___audioSource;
-		NullCheck(L_37);
-		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_37, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:217>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_38 = __this->___audioSource;
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_39 = __this->___loopClip;
-		NullCheck(L_38);
-		AudioSource_set_clip_mFF441895E274286C88D9C75ED5CA1B1B39528D70(L_38, L_39, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:218>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_40 = __this->___audioSource;
-		NullCheck(L_40);
-		AudioSource_set_loop_m834A590939D8456008C0F897FD80B0ECFFB7FE56(L_40, (bool)1, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:219>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:224>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_41 = __this->___audioSource;
 		float L_42 = __this->___volume;
 		NullCheck(L_41);
 		AudioSource_set_volume_mD902BBDBBDE0E3C148609BF3C05096148E90F2C0(L_41, L_42, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:220>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:225>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_43 = __this->___audioSource;
 		NullCheck(L_43);
 		AudioSource_Play_m95DF07111C61D0E0F00257A00384D31531D590C3(L_43, NULL);
@@ -6223,7 +6226,7 @@ IL_0127:
 
 IL_016d:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:227>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:232>
 		bool L_44 = __this->___wasActive;
 		if (!L_44)
 		{
@@ -6241,7 +6244,7 @@ IL_016d:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:229>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:234>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_47 = __this->___audioSource;
 		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_48 = __this->___shutdownClip;
 		float L_49 = __this->___volume;
@@ -6251,7 +6254,7 @@ IL_016d:
 
 IL_019a:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:232>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:237>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_50 = __this->___audioSource;
 		NullCheck(L_50);
 		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_50, NULL);
@@ -6259,10 +6262,10 @@ IL_019a:
 
 IL_01a5:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:235>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:240>
 		bool L_51 = __this->___isActive;
 		__this->___wasActive = L_51;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:236>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:241>
 		return;
 	}
 }
@@ -6270,12 +6273,12 @@ IL_01a5:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_SetHotColor_m988C2D5BA41C641211B393E08D6BD5AF6267BF3A (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_newColor, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:240>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:245>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_0 = ___0_newColor;
 		__this->___hotColor = L_0;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:241>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:246>
 		HairdryerController_UpdateParticleColors_m239E9138FCBEB8A01FA244CC0271B04BC2E5AA81(__this, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:242>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:247>
 		return;
 	}
 }
@@ -6283,12 +6286,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_SetHotColor_m988C2D5
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_SetColdColor_m4D0077986CA237E1A66B21DBA2A3FDB4D7334E4F (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_newColor, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:246>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:251>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_0 = ___0_newColor;
 		__this->___coldColor = L_0;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:247>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:252>
 		HairdryerController_UpdateParticleColors_m239E9138FCBEB8A01FA244CC0271B04BC2E5AA81(__this, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:248>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:253>
 		return;
 	}
 }
@@ -6306,7 +6309,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleColors
 	MainModule_tC7ECD8330C14B0808478A748048988A6085CE2A9 V_1;
 	memset((&V_1), 0, sizeof(V_1));
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:252>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:257>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_0 = __this->___hotParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -6317,13 +6320,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleColors
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:254>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:259>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_2 = __this->___hotParticles;
 		NullCheck(L_2);
 		MainModule_tC7ECD8330C14B0808478A748048988A6085CE2A9 L_3;
 		L_3 = ParticleSystem_get_main_mD86DFCD96150E2CE760CD2F37052BB3BCA33C189(L_2, NULL);
 		V_0 = L_3;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:255>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:260>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_4 = __this->___hotColor;
 		MinMaxGradient_tFF31B8EC2855D0074AB86E8B37BEA6609070AC69 L_5;
 		L_5 = MinMaxGradient_op_Implicit_mAA6154D6644E72BBA49EB34DC957538EE929DE02(L_4, NULL);
@@ -6332,7 +6335,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleColors
 
 IL_002c:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:257>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:262>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_6 = __this->___coldParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -6343,13 +6346,13 @@ IL_002c:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:259>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:264>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_8 = __this->___coldParticles;
 		NullCheck(L_8);
 		MainModule_tC7ECD8330C14B0808478A748048988A6085CE2A9 L_9;
 		L_9 = ParticleSystem_get_main_mD86DFCD96150E2CE760CD2F37052BB3BCA33C189(L_8, NULL);
 		V_1 = L_9;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:260>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:265>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_10 = __this->___coldColor;
 		MinMaxGradient_tFF31B8EC2855D0074AB86E8B37BEA6609070AC69 L_11;
 		L_11 = MinMaxGradient_op_Implicit_mAA6154D6644E72BBA49EB34DC957538EE929DE02(L_10, NULL);
@@ -6358,7 +6361,7 @@ IL_002c:
 
 IL_0058:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:262>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:267>
 		return;
 	}
 }
