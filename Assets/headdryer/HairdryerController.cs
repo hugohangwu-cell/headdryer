@@ -25,8 +25,9 @@ public class HairdryerController : MonoBehaviour
 
     [Header("Audio Effects")]
     public AudioSource audioSource;
-    public AudioClip hotAirClip;
-    public AudioClip coldAirClip;
+    public AudioClip startupClip;
+    public AudioClip loopClip;
+    public AudioClip shutdownClip;
     [Range(0f, 1f)]
     public float volume = 0.8f;
 
@@ -49,6 +50,7 @@ public class HairdryerController : MonoBehaviour
     private bool isMenuOpen = false;
     private bool menuActionTriggered = false;
     private Quaternion initialRootRotation;
+    private bool wasActive = false;
 
     void Start()
     {
@@ -64,6 +66,7 @@ public class HairdryerController : MonoBehaviour
 
         UpdateParticleColors();
         SetMode(false); // cold initial
+        wasActive = isActive;
         UpdateParticleAndAudioState(); // state for particle and audio
 
         if (colorMenuUI != null)
@@ -196,13 +199,20 @@ public class HairdryerController : MonoBehaviour
 
         if (isActive)
         {
-            AudioClip targetClip = isHotMode ? hotAirClip : coldAirClip;
-            if (targetClip != null)
+            // Play startup sound when transitioning from inactive to active
+            if (!wasActive && startupClip != null)
             {
-                if (audioSource.clip != targetClip || !audioSource.isPlaying)
+                audioSource.PlayOneShot(startupClip, volume);
+            }
+
+            // Manage loop sound
+            if (loopClip != null)
+            {
+                if (audioSource.clip != loopClip || !audioSource.isPlaying)
                 {
                     audioSource.Stop();
-                    audioSource.clip = targetClip;
+                    audioSource.clip = loopClip;
+                    audioSource.loop = true;
                     audioSource.volume = volume;
                     audioSource.Play();
                 }
@@ -210,8 +220,16 @@ public class HairdryerController : MonoBehaviour
         }
         else
         {
+            // Play shutdown sound when transitioning from active to inactive
+            if (wasActive && shutdownClip != null)
+            {
+                audioSource.PlayOneShot(shutdownClip, volume);
+            }
+
             audioSource.Stop();
         }
+
+        wasActive = isActive;
     }
 
     public void SetHotColor(Color newColor)

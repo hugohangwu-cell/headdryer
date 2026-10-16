@@ -8881,7 +8881,13 @@ MonoBehaviour:
   coldColorPanel: {fileID: 335822660}
   menuDistance: 0.5
   menuVerticalOffset: -0.1
+  audioSource: {fileID: 0}
+  startupClip: {fileID: 0}
+  loopClip: {fileID: 0}
+  shutdownClip: {fileID: 0}
+  volume: 0.8
   isHotMode: 1
+  isActive: 1
   hotColor: {r: 1, g: 0.2, b: 0, a: 1}
   coldColor: {r: 0.2, g: 0.6, b: 1, a: 1}
 --- !u!1001 &612003916
@@ -10463,7 +10469,13 @@ MonoBehaviour:
   coldColorPanel: {fileID: 677137719}
   menuDistance: 0.5
   menuVerticalOffset: -0.1
+  audioSource: {fileID: 0}
+  startupClip: {fileID: 8300000, guid: 71e425e23b8c341bc8f91ee42eb420f0, type: 3}
+  loopClip: {fileID: 8300000, guid: 2379ca7ba30794d5e835407a8ba92b3f, type: 3}
+  shutdownClip: {fileID: 8300000, guid: f2c52e8cedf634bf7b35c6ace3fe9543, type: 3}
+  volume: 0.8
   isHotMode: 1
+  isActive: 1
   hotColor: {r: 1, g: 0.2, b: 0, a: 1}
   coldColor: {r: 0.2, g: 0.6, b: 1, a: 1}
 --- !u!1001 &784247444
