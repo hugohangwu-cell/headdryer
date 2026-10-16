@@ -180,6 +180,7 @@ struct Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184;
 struct CancellationTokenSource_tAAE1E0033BCFC233801F8CB4CED5C852B350CB7B;
 struct Canvas_t2DB4CEFDFF732884866C83F11ABF75F5AE8FFB26;
 struct CanvasRenderer_tAB9A55A976C4E3B2B37D0CE5616E5685A8B43860;
+struct CharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A;
 struct ColorMenuButton_t5694640EA1AA87E484912B317295B4C1A0463B0D;
 struct Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3;
 struct Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B;
@@ -247,6 +248,7 @@ struct SimpleHapticFeedback_t87E1E96B335ECBB5206B34437E25F65F200BE9D6;
 struct Slider_t87EA570E3D6556CABF57456C2F3873FFD86E652F;
 struct Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99;
 struct StepManager_tF1C63CF67B7BA5D9E721661827AA0CBD14FF022D;
+struct StepSoundController_t61DB003C695EF7FD7EA31B6B38BBBDB9A7911D72;
 struct String_t;
 struct TMP_Character_t7D37A55EF1A9FF6D0BFE6D50E86A00F80E7FAF35;
 struct TMP_ColorGradient_t17B51752B4E9499A1FF7D875DCEC1D15A0F4AEBB;
@@ -295,6 +297,8 @@ struct U3CEndDelayU3Ed__12_t92A53E7D999E45108A7FDF7BCDB9359191100FE3;
 struct U3CStartDelayU3Ed__11_t30E319CCBE7D23E7026D92241D11DD660006B052;
 struct CameraCallback_t844E527BFE37BC0495E7F67993E43C07642DA9DD;
 struct U3CFlashButtonU3Ed__8_tB15649871E5349C8944CC6EB8487349C3D102988;
+struct U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E;
+struct U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084;
 struct CullStateChangedEvent_t6073CD0D951EC1256BF74B8F9107D68FC89B99B8;
 struct ReapplyDrivenProperties_t3482EA130A01FF7EE2EEFE37F66A5215D08CFE24;
 struct SliderEvent_t92A82EF6C62E15AF92B640FE2D960E877E8C6555;
@@ -339,6 +343,8 @@ IL2CPP_EXTERN_C RuntimeClass* RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D
 IL2CPP_EXTERN_C RuntimeClass* SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* TimeSpan_t8195C5B013A2C532FEBDF0B64B6911982E750F5A_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CEndDelayU3Ed__12_t92A53E7D999E45108A7FDF7BCDB9359191100FE3_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CFlashButtonU3Ed__8_tB15649871E5349C8944CC6EB8487349C3D102988_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CHideSliderAfterSecondsU3Ed__18_t1F61E8A886E4021E0F4D6B5A76F797BF234188C3_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CStartDelayU3Ed__11_t30E319CCBE7D23E7026D92241D11DD660006B052_il2cpp_TypeInfo_var;
@@ -357,8 +363,8 @@ IL2CPP_EXTERN_C RuntimeClass* XRRayInteractor_tDB7FC857A50F0B25DE4CEC0EE930242BB
 IL2CPP_EXTERN_C String_t* _stringLiteral0A847792F4056F1AB7F6FED0CDBFD7D8AB8684F2;
 IL2CPP_EXTERN_C String_t* _stringLiteral1056708552AE526445C6CF604745EF14A3C95A40;
 IL2CPP_EXTERN_C String_t* _stringLiteral2559497DF82A9157569458C3234D878AD5FC983E;
+IL2CPP_EXTERN_C String_t* _stringLiteral2AD47C03F7A83F82E3B2ADFE8A60F1727FD3BEFD;
 IL2CPP_EXTERN_C String_t* _stringLiteral4269EF0D25F409E82DB7814704F598C7FE9DEE90;
-IL2CPP_EXTERN_C String_t* _stringLiteral4A7E5D9E48A34A2A529B354E0D8281270731032E;
 IL2CPP_EXTERN_C String_t* _stringLiteral525F5C8DBE02A4413AF96F338A4166104DA95AE4;
 IL2CPP_EXTERN_C String_t* _stringLiteral5C892928D867E6300178D2C5183B63B4EC0DA94B;
 IL2CPP_EXTERN_C String_t* _stringLiteral675D495E61C139628601D1F560A558803C58CB67;
@@ -377,7 +383,9 @@ IL2CPP_EXTERN_C const RuntimeMethod* BindableVariableBase_1_Subscribe_mC4E18EDA5
 IL2CPP_EXTERN_C const RuntimeMethod* BooleanToggleVisualsController_ToggleValueChanged_m02974DD38BDC57F1A93AEBD0BEA546C906782E83_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* ColorMenuButton_OnClick_m05F633F6015512B84B9CB55ADF18671A1B0326D5_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponentInParent_TisIPokeStateDataProvider_t14F2B731F2979D1138EB70A11E36F274A23DC91C_m56533D22EBBEEE60BD440ECE3B5EF450D8F5DE62_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisAudioSource_t871AC2272F896738252F04EE949AEF5B241D3299_m42DA4DEA19EB60D80CBED7413ADEB27FA033C77B_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mFF8BA4CA5D7158D1D6249559A3289E7A6DF0A2BB_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisCharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A_m96B48A644EDC97C5C82F154D1FEA551B2E392040_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisIXRSelectInteractable_t647A7E3382497396EA1A9546574AEC0FBC9BC4AF_mFC3F13E793001E7A507EA16C6EF20FBABAF56E46_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mE74EE63C85A63FC34DCFC631BC229207B420BC79_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Component_GetComponent_TisLineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D_m4F17B3CA1E7FFB03C7682312A59B9185E0F67C49_RuntimeMethod_var;
@@ -405,6 +413,8 @@ IL2CPP_EXTERN_C const RuntimeMethod* TweenableVariableBase_1_set_animationCurve_
 IL2CPP_EXTERN_C const RuntimeMethod* TweenableVariableBase_1_set_target_m3127A21F0C2EF40FA4604D603803BA53DE604337_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* TweenableVariableBase_1_set_target_m353B619618455D8C59D23B5D02D69EFB492AAA59_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CEndDelayU3Ed__12_System_Collections_IEnumerator_Reset_mEE8DB6E6C9FE8F483A6C4D244AD85C52BA1A50F4_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CFadeInU3Ed__40_System_Collections_IEnumerator_Reset_m732CACD986803CBB3E903912A125E30503F7EFA4_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CFadeOutU3Ed__41_System_Collections_IEnumerator_Reset_mE23F4956AD022C75C91AC578BA4A5CD521F971DD_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CFlashButtonU3Ed__8_System_Collections_IEnumerator_Reset_m4A07DFEA72EABEFCA8A3C2ADF6D6CA6405BE5483_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CHideSliderAfterSecondsU3Ed__18_System_Collections_IEnumerator_Reset_m794091AF7D9CBEB40E940C1AD4F32258A79AFA81_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CStartDelayU3Ed__11_System_Collections_IEnumerator_Reset_mBBF8CBD341002CA190DE75AC4864E0CC1D55D2BD_RuntimeMethod_var;
@@ -531,6 +541,23 @@ struct U3CStartDelayU3Ed__11_t30E319CCBE7D23E7026D92241D11DD660006B052  : public
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
 	Callout_t77190B04DFF0BAEAB37B7015FEA730514DE0E372* ___U3CU3E4__this;
+};
+struct U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E  : public RuntimeObject
+{
+	int32_t ___U3CU3E1__state;
+	RuntimeObject* ___U3CU3E2__current;
+	HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* ___U3CU3E4__this;
+	float ___U3CstartVolumeU3E5__2;
+	float ___U3CendVolumeU3E5__3;
+	float ___U3CelapsedU3E5__4;
+};
+struct U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084  : public RuntimeObject
+{
+	int32_t ___U3CU3E1__state;
+	RuntimeObject* ___U3CU3E2__current;
+	HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* ___U3CU3E4__this;
+	float ___U3CstartVolumeU3E5__2;
+	float ___U3CelapsedU3E5__3;
 };
 struct Step_t2758B5C1956131A187D151FF43843F47B959E8FB  : public RuntimeObject
 {
@@ -1975,6 +2002,9 @@ struct AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20  : public AudioResour
 struct Behaviour_t01970CFBBA658497AE30F311C447DB0440BAB7FA  : public Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3
 {
 };
+struct Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76  : public Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3
+{
+};
 struct MeshFilter_t6D1CE2473A1E45AC73013400585A1163BF66B2F5  : public Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3
 {
 };
@@ -2261,6 +2291,9 @@ struct Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184  : public Behaviour_t019
 {
 	uint32_t ___m_NonSerializedVersion;
 };
+struct CharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A  : public Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76
+{
+};
 struct LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D  : public Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF
 {
 };
@@ -2395,10 +2428,10 @@ struct HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086  : public M
 	float ___menuDistance;
 	float ___menuVerticalOffset;
 	AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* ___audioSource;
-	AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___startupClip;
 	AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___loopClip;
-	AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___shutdownClip;
+	AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___clickClip;
 	float ___volume;
+	float ___fadeDuration;
 	bool ___isHotMode;
 	bool ___isActive;
 	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___hotColor;
@@ -2410,7 +2443,6 @@ struct HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086  : public M
 	bool ___isMenuOpen;
 	bool ___menuActionTriggered;
 	Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 ___initialRootRotation;
-	bool ___wasActive;
 };
 struct LaunchProjectile_t61F2C2CE3B019230747AB6448CD41927505B8901  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -2443,6 +2475,12 @@ struct StepManager_tF1C63CF67B7BA5D9E721661827AA0CBD14FF022D  : public MonoBehav
 	TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* ___m_StepButtonTextField;
 	List_1_tB19FD8CEC30120912170CCE24F470CF5A1F13A3C* ___m_StepList;
 	int32_t ___m_CurrentStepIndex;
+};
+struct StepSoundController_t61DB003C695EF7FD7EA31B6B38BBBDB9A7911D72  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
+{
+	AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* ___audioSource;
+	AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___movementLoopSound;
+	CharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A* ___characterController;
 };
 struct UIBehaviour_tB9D4295827BD2EEDEF0749200C6CA7090C742A9D  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -3685,6 +3723,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GameObject_SetActive_m638E92E1E75E519E5B
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool InputDevice_get_isValid_mA908CF8195CECA44FF457430AFF9198C3FEC0948 (InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD InputDevices_GetDeviceAtXRNode_m3D322E7D1FFDA9C4D53E6B944E636C39B7A9592B (int32_t ___0_node, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool InputDevice_TryGetFeatureValue_m24EC3B6C41AE4098269427232AD5F52E786BF884 (InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD* __this, InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 ___0_usage, bool* ___1_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioSource_PlayOneShot_mF6FE95C58996B38EF6E7F7482F95F5E15E0AB30B (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___0_clip, float ___1_volumeScale, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E84B4016AE0FA6D3A70EA820ABE504095 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, bool ___0_open, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* Camera_get_main_m52C992F18E05355ABB9EEB64A4BF2215E12762DF (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_get_forward_mFCFACF7165FDAB21E80E384C494DF278386CEE2F (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
@@ -3700,16 +3739,20 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 ___0_value, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ParticleSystem_Stop_m2D8D4967496EF0F5BFEF679C49A9E65A9646C423 (ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ParticleSystem_Play_mD943E601BFE16CB9BB5D1F5E6AED5C36F5F11EF5 (ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* __this, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioSource_PlayOneShot_mF6FE95C58996B38EF6E7F7482F95F5E15E0AB30B (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___0_clip, float ___1_volumeScale, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* AudioSource_get_clip_m4F5027066F9FC44B44192713142B0C277BB418FE (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537 (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioSource_set_clip_mFF441895E274286C88D9C75ED5CA1B1B39528D70 (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___0_value, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioSource_Play_m95DF07111C61D0E0F00257A00384D31531D590C3 (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* HairdryerController_FadeIn_m612C155E896E9434F61AFA328744ABEA5EEA0AB8 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* HairdryerController_FadeOut_mC0B7B031C5F833E85E5F82DF8FA76405F904D411 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFadeInU3Ed__40__ctor_m60FB49A70853FBF01A1E78568351C8BF53361CB8 (U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFadeOutU3Ed__41__ctor_m1AFABF2E761B70A49DF1093A87EC26772B35A222 (U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR MainModule_tC7ECD8330C14B0808478A748048988A6085CE2A9 ParticleSystem_get_main_mD86DFCD96150E2CE760CD2F37052BB3BCA33C189 (ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR MinMaxGradient_tFF31B8EC2855D0074AB86E8B37BEA6609070AC69 MinMaxGradient_op_Implicit_mAA6154D6644E72BBA49EB34DC957538EE929DE02 (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_color, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MainModule_set_startColor_m504911284CAC53A7C1B97B5D01BBDD2FA67D0E7A (MainModule_tC7ECD8330C14B0808478A748048988A6085CE2A9* __this, MinMaxGradient_tFF31B8EC2855D0074AB86E8B37BEA6609070AC69 ___0_value, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* __this, float ___0_r, float ___1_g, float ___2_b, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AudioSource_get_volume_m9CCF33BC636562EA282FDE07463B547D70134EE3 (AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* __this, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color32__ctor_mC9C6B443F0C7CA3F8B174158B2AF6F05E18EAC4E_inline (Color32_t73C5004937BF5BB8AD55323D51AAA40A898EF48B* __this, uint8_t ___0_r, uint8_t ___1_g, uint8_t ___2_b, uint8_t ___3_a, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Mesh_set_colors32_m0E4462B7A1D613E6FB15DD7584BCE5491C17820F (Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* __this, Color32U5BU5D_t38116C3E91765C4C5726CE12C77FAD7F9F737259* ___0_value, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* __this, float ___0_r, float ___1_g, float ___2_b, float ___3_a, const RuntimeMethod* method) ;
@@ -3719,6 +3762,16 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_op_Division_m641F85C0191C56932E452CAAC8E4974C43675FEB_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_a, float ___1_b, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color32_t73C5004937BF5BB8AD55323D51AAA40A898EF48B Color32_op_Implicit_m79AF5E0BDE9CE041CAC4D89CBFA66E71C6DD1B70_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color32_t73C5004937BF5BB8AD55323D51AAA40A898EF48B Color32_Lerp_mA2474A351A93CC63EA568E92C99B6E8D91065F7C_inline (Color32_t73C5004937BF5BB8AD55323D51AAA40A898EF48B ___0_a, Color32_t73C5004937BF5BB8AD55323D51AAA40A898EF48B ___1_b, float ___2_t, const RuntimeMethod* method) ;
+inline CharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A* Component_GetComponent_TisCharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A_m96B48A644EDC97C5C82F154D1FEA551B2E392040 (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
+{
+	return ((  CharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
+}
+inline AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* Component_GetComponent_TisAudioSource_t871AC2272F896738252F04EE949AEF5B241D3299_m42DA4DEA19EB60D80CBED7413ADEB27FA033C77B (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
+{
+	return ((  AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 CharacterController_get_velocity_mD385DA9478B1FDCB0E9B2D2CA3647B85F1928C8C (CharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector3_get_magnitude_mF0D6017E90B345F1F52D1CC564C640F1A847AF2D_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* Animation_get_clip_m6041709D3BC8EA54D2D65B9560D2B4E51F78BD51 (Animation_t6593B06C39E3B139808B19F2C719C860F3F61040* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AnimationState_tC704F25A20169025B6CFDC2F00DC84152B5B73CE* Animation_get_Item_m60997A8CDE7F415FC55FBB0D6D3F28339C4B32E8 (Animation_t6593B06C39E3B139808B19F2C719C860F3F61040* __this, String_t* ___0_name, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnimationState_set_normalizedTime_m80C40785819379D8B3DD64D22E88338921ED5085 (AnimationState_tC704F25A20169025B6CFDC2F00DC84152B5B73CE* __this, float ___0_value, const RuntimeMethod* method) ;
@@ -3906,7 +3959,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRBaseInteractable_ProcessInteractable_m
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool XRBaseInteractable_get_isSelected_mCD9FBF9693629EBAE7BB0556377A45420C4E4DC1_inline (XRBaseInteractable_t76185BD6DF3BC86B3CDD82E6368C3C7157E39AE4* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_InverseTransformVector_mBBA687CE32C0394FC9AB4F273D4E4A11F53FB044 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_vector, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_TransformVector_mFA6FB7570442728CB15D03C696353148711CDD98 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_vector, const RuntimeMethod* method) ;
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector3_get_magnitude_mF0D6017E90B345F1F52D1CC564C640F1A847AF2D_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector3_Normalize_mC749B887A4C74BA0A2E13E6377F17CCAEB0AADA8_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_get_up_mE47A9D9D96422224DD0539AA5524DA5440145BB2 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TrackedRotation_SetBaseFromVector_m0CAD68507FD5C7AA3C7CAE09720645F033F1D26E (TrackedRotation_tD8471EB48358A40B287C82447C84D3145E2646D6* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_direction, const RuntimeMethod* method) ;
@@ -4007,7 +4059,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E40E562F267AF
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102128
+// Method Definition Index: 101871
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ColorMenuButton_Start_m2B4958E2B461160E134F9FA7F5D30B8922F4BCE9 (ColorMenuButton_t5694640EA1AA87E484912B317295B4C1A0463B0D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4099,7 +4151,7 @@ IL_007f:
 		return;
 	}
 }
-// Method Definition Index: 102129
+// Method Definition Index: 101872
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ColorMenuButton_OnClick_m05F633F6015512B84B9CB55ADF18671A1B0326D5 (ColorMenuButton_t5694640EA1AA87E484912B317295B4C1A0463B0D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4262,7 +4314,7 @@ IL_00c8:
 		return;
 	}
 }
-// Method Definition Index: 102130
+// Method Definition Index: 101873
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ColorMenuButton_FlashButton_m1451B76C7372ABCC3DCF58881262B3D5DD2BC866 (ColorMenuButton_t5694640EA1AA87E484912B317295B4C1A0463B0D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4282,7 +4334,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ColorMenuButton_FlashButton_m1
 		return L_1;
 	}
 }
-// Method Definition Index: 102131
+// Method Definition Index: 101874
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ColorMenuButton__ctor_m6687795E5C4572841110437E19A0533980E02404 (ColorMenuButton_t5694640EA1AA87E484912B317295B4C1A0463B0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -4304,7 +4356,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ColorMenuButton__ctor_m6687795E5C4572841
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102132
+// Method Definition Index: 101875
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashButtonU3Ed__8__ctor_m794507F5AE3E471F33C9274D350B22870CF3B9FB (U3CFlashButtonU3Ed__8_tB15649871E5349C8944CC6EB8487349C3D102988* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -4315,7 +4367,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashButtonU3Ed__8__ctor_m794507F5AE3
 		return;
 	}
 }
-// Method Definition Index: 102133
+// Method Definition Index: 101876
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashButtonU3Ed__8_System_IDisposable_Dispose_m84649CD4F5955E7710D42D5AE6C4D993092E8AD7 (U3CFlashButtonU3Ed__8_tB15649871E5349C8944CC6EB8487349C3D102988* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -4323,7 +4375,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashButtonU3Ed__8_System_IDisposable
 		return;
 	}
 }
-// Method Definition Index: 102134
+// Method Definition Index: 101877
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CFlashButtonU3Ed__8_MoveNext_m09C858C70634EA78C54136B2E7BBF061A7034BBC (U3CFlashButtonU3Ed__8_tB15649871E5349C8944CC6EB8487349C3D102988* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4398,7 +4450,7 @@ IL_0058:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 102135
+// Method Definition Index: 101878
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashButtonU3Ed__8_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m78A69C0CC2B7CF405C9CBF463785263D6F6CEBF0 (U3CFlashButtonU3Ed__8_tB15649871E5349C8944CC6EB8487349C3D102988* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -4407,7 +4459,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashButtonU3Ed__8_System_C
 		return L_0;
 	}
 }
-// Method Definition Index: 102136
+// Method Definition Index: 101879
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashButtonU3Ed__8_System_Collections_IEnumerator_Reset_m4A07DFEA72EABEFCA8A3C2ADF6D6CA6405BE5483 (U3CFlashButtonU3Ed__8_tB15649871E5349C8944CC6EB8487349C3D102988* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -4417,7 +4469,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashButtonU3Ed__8_System_Collections
 		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CFlashButtonU3Ed__8_System_Collections_IEnumerator_Reset_m4A07DFEA72EABEFCA8A3C2ADF6D6CA6405BE5483_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 102137
+// Method Definition Index: 101880
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashButtonU3Ed__8_System_Collections_IEnumerator_get_Current_m4900A3ED5F94754D3DB76547639CF81471DE4050 (U3CFlashButtonU3Ed__8_tB15649871E5349C8944CC6EB8487349C3D102988* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -4434,7 +4486,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashButtonU3Ed__8_System_C
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102138
+// Method Definition Index: 101881
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairWindController_Start_mD1296A33AD9ED6F03F6350673CE9F94674DA30F3 (HairWindController_tAAD533240EED3235B8CFAD230D6FCC9C04917FE0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4650,7 +4702,7 @@ IL_0185:
 		return;
 	}
 }
-// Method Definition Index: 102139
+// Method Definition Index: 101882
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairWindController_Update_m7FF27A1441EA44B807FF7B45886FB3900CE7512D (HairWindController_tAAD533240EED3235B8CFAD230D6FCC9C04917FE0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5107,7 +5159,7 @@ IL_02b3:
 		return;
 	}
 }
-// Method Definition Index: 102140
+// Method Definition Index: 101883
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairWindController__ctor_mC94087C09B1CCF6F56B200059230F575D356D049 (HairWindController_tAAD533240EED3235B8CFAD230D6FCC9C04917FE0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5151,11 +5203,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairWindController__ctor_mC94087C09B1CCF
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102141
+// Method Definition Index: 101884
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* HairdryerController_get_CurrentNozzle_mC74CBCA095E6A5BDF0DA09995C8CE8E19381B196 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:42>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:44>
 		bool L_0 = __this->___isHotMode;
 		if (L_0)
 		{
@@ -5173,25 +5225,25 @@ IL_000f:
 		return L_2;
 	}
 }
-// Method Definition Index: 102142
+// Method Definition Index: 101885
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool HairdryerController_get_IsHot_mDA6C45E640E3CB09ADD40B06BFC99724899CBFB3 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:43>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:45>
 		bool L_0 = __this->___isHotMode;
 		return L_0;
 	}
 }
-// Method Definition Index: 102143
+// Method Definition Index: 101886
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool HairdryerController_get_IsWorking_mEBF69456B74FA4DBF289B4B8BFCDE8C131B6C011 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:44>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:46>
 		bool L_0 = __this->___isActive;
 		return L_0;
 	}
 }
-// Method Definition Index: 102144
+// Method Definition Index: 101887
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_Start_m938A1A758C5A52DBB52AEB9A66C4AA8C0F7C81C9 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5206,7 +5258,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_Start_m938A1A758C5A5
 	memset((&G_B3_0), 0, sizeof(G_B3_0));
 	HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* G_B3_1 = NULL;
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:57>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:58>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_0 = __this->___dryerRoot;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -5240,7 +5292,7 @@ IL_0021:
 	{
 		NullCheck(G_B3_1);
 		G_B3_1->___initialRootRotation = G_B3_0;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:58>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:59>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_5 = __this->___hotParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_6;
@@ -5251,7 +5303,7 @@ IL_0021:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:58>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:59>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_7 = __this->___hotParticles;
 		NullCheck(L_7);
 		ParticleSystem_Stop_mB5761CB85083F593FFEC3D27931CACF1855A6326(L_7, (bool)1, 0, NULL);
@@ -5259,7 +5311,7 @@ IL_0021:
 
 IL_0041:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:59>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:60>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_8 = __this->___coldParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_9;
@@ -5270,7 +5322,7 @@ IL_0041:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:59>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:60>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_10 = __this->___coldParticles;
 		NullCheck(L_10);
 		ParticleSystem_Stop_mB5761CB85083F593FFEC3D27931CACF1855A6326(L_10, (bool)1, 0, NULL);
@@ -5278,7 +5330,7 @@ IL_0041:
 
 IL_005c:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:61>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:62>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_11 = __this->___audioSource;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_12;
@@ -5289,23 +5341,23 @@ IL_005c:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:63>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:64>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_13 = __this->___audioSource;
 		NullCheck(L_13);
 		AudioSource_set_loop_m834A590939D8456008C0F897FD80B0ECFFB7FE56(L_13, (bool)1, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:64>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:65>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_14 = __this->___audioSource;
 		NullCheck(L_14);
 		AudioSource_set_playOnAwake_m7EACC6ECEF12D7BA86A4E5A53603F1C8F9E11949(L_14, (bool)0, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:65>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:66>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_15 = __this->___audioSource;
 		NullCheck(L_15);
 		AudioSource_set_spatialBlend_mCEE7A3E87A8C146E048B2CA3413FDC7BDB7BE001(L_15, (0.0f), NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:66>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:67>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_16 = __this->___audioSource;
 		NullCheck(L_16);
 		AudioSource_set_mute_m6407E0AEE7F088AC69BD8C1D270C2B2049769B09(L_16, (bool)0, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:67>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:68>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_17 = __this->___audioSource;
 		float L_18 = __this->___volume;
 		NullCheck(L_17);
@@ -5314,46 +5366,45 @@ IL_005c:
 
 IL_00af:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:70>
-		HairdryerController_UpdateParticleColors_m239E9138FCBEB8A01FA244CC0271B04BC2E5AA81(__this, NULL);
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:71>
-		HairdryerController_SetMode_m8B235D48BD6D7613B438510597AA334877A6944A(__this, (bool)1, NULL);
+		HairdryerController_UpdateParticleColors_m239E9138FCBEB8A01FA244CC0271B04BC2E5AA81(__this, NULL);
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:72>
-		bool L_19 = __this->___isActive;
-		__this->___wasActive = L_19;
+		__this->___isActive = (bool)0;
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:73>
+		HairdryerController_SetMode_m8B235D48BD6D7613B438510597AA334877A6944A(__this, (bool)1, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:74>
 		HairdryerController_UpdateParticleAndAudioState_m266D8BB61C1B77734BFFB09700BB4C4B9D81F400(__this, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:75>
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_20 = __this->___colorMenuUI;
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:76>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_19 = __this->___colorMenuUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_21;
-		L_21 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_20, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_21)
+		bool L_20;
+		L_20 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_19, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_20)
 		{
-			goto IL_00f9;
+			goto IL_00f4;
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:77>
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_22 = __this->___colorMenuUI;
-		NullCheck(L_22);
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_23;
-		L_23 = GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(L_22, NULL);
-		NullCheck(L_23);
-		Transform_SetParent_m6677538B60246D958DD91F931C50F969CCBB5250(L_23, (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1*)NULL, NULL);
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:78>
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_24 = __this->___colorMenuUI;
-		NullCheck(L_24);
-		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_24, (bool)0, NULL);
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_21 = __this->___colorMenuUI;
+		NullCheck(L_21);
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_22;
+		L_22 = GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(L_21, NULL);
+		NullCheck(L_22);
+		Transform_SetParent_m6677538B60246D958DD91F931C50F969CCBB5250(L_22, (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1*)NULL, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:79>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_23 = __this->___colorMenuUI;
+		NullCheck(L_23);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_23, (bool)0, NULL);
 	}
 
-IL_00f9:
+IL_00f4:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:80>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:81>
 		return;
 	}
 }
-// Method Definition Index: 102145
+// Method Definition Index: 101888
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_Update_mAEEC6EB16B60CB0E589FC778420C9389309C88AF (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5361,7 +5412,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_Update_mAEEC6EB16B60
 	{
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral4A7E5D9E48A34A2A529B354E0D8281270731032E);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral2AD47C03F7A83F82E3B2ADFE8A60F1727FD3BEFD);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral5C892928D867E6300178D2C5183B63B4EC0DA94B);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral7FB065FC47DDCF8134948800A310281E12F058C7);
 		s_Il2CppMethodInitialized = true;
@@ -5371,15 +5423,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_Update_mAEEC6EB16B60
 	bool V_2 = false;
 	bool V_3 = false;
 	int32_t G_B3_0 = 0;
-	String_t* G_B12_0 = NULL;
-	String_t* G_B12_1 = NULL;
-	String_t* G_B11_0 = NULL;
-	String_t* G_B11_1 = NULL;
+	String_t* G_B14_0 = NULL;
+	String_t* G_B14_1 = NULL;
 	String_t* G_B13_0 = NULL;
 	String_t* G_B13_1 = NULL;
-	String_t* G_B13_2 = NULL;
+	String_t* G_B15_0 = NULL;
+	String_t* G_B15_1 = NULL;
+	String_t* G_B15_2 = NULL;
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:84>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:85>
 		int32_t L_0 = __this->___handType;
 		if (!L_0)
 		{
@@ -5399,7 +5451,7 @@ IL_000b:
 IL_000c:
 	{
 		V_0 = G_B3_0;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:85>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:86>
 		InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD* L_1 = (InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD*)(&__this->___handDevice);
 		bool L_2;
 		L_2 = InputDevice_get_isValid_mA908CF8195CECA44FF457430AFF9198C3FEC0948(L_1, NULL);
@@ -5409,7 +5461,7 @@ IL_000c:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:85>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:86>
 		int32_t L_3 = V_0;
 		InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD L_4;
 		L_4 = InputDevices_GetDeviceAtXRNode_m3D322E7D1FFDA9C4D53E6B944E636C39B7A9592B(L_3, NULL);
@@ -5418,7 +5470,7 @@ IL_000c:
 
 IL_0026:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:86>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:87>
 		InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD* L_5 = (InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD*)(&__this->___handDevice);
 		bool L_6;
 		L_6 = InputDevice_get_isValid_mA908CF8195CECA44FF457430AFF9198C3FEC0948(L_5, NULL);
@@ -5428,13 +5480,13 @@ IL_0026:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:86>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:87>
 		return;
 	}
 
 IL_0034:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:89>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:90>
 		InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD* L_7 = (InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD*)(&__this->___handDevice);
 		il2cpp_codegen_runtime_class_init_inline(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var);
 		InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 L_8 = ((CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_StaticFields*)il2cpp_codegen_static_fields_for(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var))->___gripButton;
@@ -5442,246 +5494,267 @@ IL_0034:
 		L_9 = InputDevice_TryGetFeatureValue_m24EC3B6C41AE4098269427232AD5F52E786BF884(L_7, L_8, (&V_1), NULL);
 		if (!L_9)
 		{
-			goto IL_009d;
+			goto IL_00c2;
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:91>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:92>
 		bool L_10 = V_1;
 		if (!L_10)
 		{
-			goto IL_0096;
+			goto IL_00bb;
 		}
 	}
 	{
 		bool L_11 = __this->___gripPressedLastFrame;
 		if (L_11)
 		{
-			goto IL_0096;
+			goto IL_00bb;
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:93>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:94>
 		bool L_12 = __this->___isActive;
 		__this->___isActive = (bool)((((int32_t)L_12) == ((int32_t)0))? 1 : 0);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:94>
-		HairdryerController_UpdateParticleAndAudioState_m266D8BB61C1B77734BFFB09700BB4C4B9D81F400(__this, NULL);
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:95>
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_13;
-		L_13 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(__this, NULL);
-		NullCheck(L_13);
-		String_t* L_14;
-		L_14 = Object_get_name_mAC2F6B897CF1303BA4249B4CB55271AFACBB6392(L_13, NULL);
-		bool L_15 = __this->___isActive;
-		if (L_15)
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_13 = __this->___clickClip;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_14;
+		L_14 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_13, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_14)
 		{
-			G_B12_0 = _stringLiteral5C892928D867E6300178D2C5183B63B4EC0DA94B;
-			G_B12_1 = L_14;
 			goto IL_0087;
 		}
-		G_B11_0 = _stringLiteral5C892928D867E6300178D2C5183B63B4EC0DA94B;
-		G_B11_1 = L_14;
 	}
 	{
-		G_B13_0 = _stringLiteral7FB065FC47DDCF8134948800A310281E12F058C7;
-		G_B13_1 = G_B11_0;
-		G_B13_2 = G_B11_1;
-		goto IL_008c;
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:97>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_15 = __this->___audioSource;
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_16 = __this->___clickClip;
+		float L_17 = __this->___volume;
+		NullCheck(L_15);
+		AudioSource_PlayOneShot_mF6FE95C58996B38EF6E7F7482F95F5E15E0AB30B(L_15, L_16, L_17, NULL);
 	}
 
 IL_0087:
 	{
-		G_B13_0 = _stringLiteral4A7E5D9E48A34A2A529B354E0D8281270731032E;
-		G_B13_1 = G_B12_0;
-		G_B13_2 = G_B12_1;
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:99>
+		HairdryerController_UpdateParticleAndAudioState_m266D8BB61C1B77734BFFB09700BB4C4B9D81F400(__this, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:100>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_18;
+		L_18 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(__this, NULL);
+		NullCheck(L_18);
+		String_t* L_19;
+		L_19 = Object_get_name_mAC2F6B897CF1303BA4249B4CB55271AFACBB6392(L_18, NULL);
+		bool L_20 = __this->___isActive;
+		if (L_20)
+		{
+			G_B14_0 = _stringLiteral5C892928D867E6300178D2C5183B63B4EC0DA94B;
+			G_B14_1 = L_19;
+			goto IL_00ac;
+		}
+		G_B13_0 = _stringLiteral5C892928D867E6300178D2C5183B63B4EC0DA94B;
+		G_B13_1 = L_19;
+	}
+	{
+		G_B15_0 = _stringLiteral7FB065FC47DDCF8134948800A310281E12F058C7;
+		G_B15_1 = G_B13_0;
+		G_B15_2 = G_B13_1;
+		goto IL_00b1;
 	}
 
-IL_008c:
+IL_00ac:
 	{
-		String_t* L_16;
-		L_16 = String_Concat_m8855A6DE10F84DA7F4EC113CADDB59873A25573B(G_B13_2, G_B13_1, G_B13_0, NULL);
+		G_B15_0 = _stringLiteral2AD47C03F7A83F82E3B2ADFE8A60F1727FD3BEFD;
+		G_B15_1 = G_B14_0;
+		G_B15_2 = G_B14_1;
+	}
+
+IL_00b1:
+	{
+		String_t* L_21;
+		L_21 = String_Concat_m8855A6DE10F84DA7F4EC113CADDB59873A25573B(G_B15_2, G_B15_1, G_B15_0, NULL);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
-		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_16, NULL);
+		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_21, NULL);
 	}
 
-IL_0096:
+IL_00bb:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:97>
-		bool L_17 = V_1;
-		__this->___gripPressedLastFrame = L_17;
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:102>
+		bool L_22 = V_1;
+		__this->___gripPressedLastFrame = L_22;
 	}
 
-IL_009d:
+IL_00c2:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:101>
-		InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD* L_18 = (InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD*)(&__this->___handDevice);
-		il2cpp_codegen_runtime_class_init_inline(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var);
-		InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 L_19 = ((CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_StaticFields*)il2cpp_codegen_static_fields_for(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var))->___triggerButton;
-		bool L_20;
-		L_20 = InputDevice_TryGetFeatureValue_m24EC3B6C41AE4098269427232AD5F52E786BF884(L_18, L_19, (&V_2), NULL);
-		if (!L_20)
-		{
-			goto IL_0161;
-		}
-	}
-	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:103>
-		bool L_21 = V_2;
-		if (!L_21)
-		{
-			goto IL_00d6;
-		}
-	}
-	{
-		bool L_22 = __this->___triggerPressedLastFrame;
-		if (L_22)
-		{
-			goto IL_00d6;
-		}
-	}
-	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:105>
-		__this->___triggerHoldTime = (0.0f);
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:106>
-		__this->___menuActionTriggered = (bool)0;
-		goto IL_015a;
+		InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD* L_23 = (InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD*)(&__this->___handDevice);
+		il2cpp_codegen_runtime_class_init_inline(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var);
+		InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 L_24 = ((CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_StaticFields*)il2cpp_codegen_static_fields_for(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var))->___triggerButton;
+		bool L_25;
+		L_25 = InputDevice_TryGetFeatureValue_m24EC3B6C41AE4098269427232AD5F52E786BF884(L_23, L_24, (&V_2), NULL);
+		if (!L_25)
+		{
+			goto IL_0186;
+		}
 	}
-
-IL_00d6:
 	{
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:108>
-		bool L_23 = V_2;
-		if (!L_23)
+		bool L_26 = V_2;
+		if (!L_26)
 		{
-			goto IL_0120;
+			goto IL_00fb;
 		}
 	}
 	{
-		bool L_24 = __this->___triggerPressedLastFrame;
-		if (!L_24)
+		bool L_27 = __this->___triggerPressedLastFrame;
+		if (L_27)
 		{
-			goto IL_0120;
+			goto IL_00fb;
 		}
 	}
 	{
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:110>
-		float L_25 = __this->___triggerHoldTime;
-		float L_26;
-		L_26 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
-		__this->___triggerHoldTime = ((float)il2cpp_codegen_add(L_25, L_26));
+		__this->___triggerHoldTime = (0.0f);
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:111>
-		float L_27 = __this->___triggerHoldTime;
-		if ((!(((float)L_27) > ((float)(0.5f)))))
-		{
-			goto IL_015a;
-		}
+		__this->___menuActionTriggered = (bool)0;
+		goto IL_017f;
 	}
-	{
-		bool L_28 = __this->___menuActionTriggered;
-		if (L_28)
-		{
-			goto IL_015a;
-		}
-	}
+
+IL_00fb:
 	{
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:113>
-		__this->___menuActionTriggered = (bool)1;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:114>
-		bool L_29 = __this->___isMenuOpen;
-		HairdryerController_ToggleMenu_m4D73F52E84B4016AE0FA6D3A70EA820ABE504095(__this, (bool)((((int32_t)L_29) == ((int32_t)0))? 1 : 0), NULL);
-		goto IL_015a;
-	}
-
-IL_0120:
-	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:117>
-		bool L_30 = V_2;
-		if (L_30)
+		bool L_28 = V_2;
+		if (!L_28)
 		{
-			goto IL_015a;
+			goto IL_0145;
 		}
 	}
 	{
-		bool L_31 = __this->___triggerPressedLastFrame;
-		if (!L_31)
+		bool L_29 = __this->___triggerPressedLastFrame;
+		if (!L_29)
 		{
-			goto IL_015a;
+			goto IL_0145;
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:119>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:115>
+		float L_30 = __this->___triggerHoldTime;
+		float L_31;
+		L_31 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		__this->___triggerHoldTime = ((float)il2cpp_codegen_add(L_30, L_31));
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:116>
 		float L_32 = __this->___triggerHoldTime;
-		if ((!(((float)L_32) < ((float)(0.5f)))))
+		if ((!(((float)L_32) > ((float)(0.5f)))))
 		{
-			goto IL_014f;
+			goto IL_017f;
 		}
 	}
 	{
-		bool L_33 = __this->___isMenuOpen;
+		bool L_33 = __this->___menuActionTriggered;
 		if (L_33)
 		{
-			goto IL_014f;
+			goto IL_017f;
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:121>
-		bool L_34 = __this->___isHotMode;
-		HairdryerController_SetMode_m8B235D48BD6D7613B438510597AA334877A6944A(__this, (bool)((((int32_t)L_34) == ((int32_t)0))? 1 : 0), NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:118>
+		__this->___menuActionTriggered = (bool)1;
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:119>
+		bool L_34 = __this->___isMenuOpen;
+		HairdryerController_ToggleMenu_m4D73F52E84B4016AE0FA6D3A70EA820ABE504095(__this, (bool)((((int32_t)L_34) == ((int32_t)0))? 1 : 0), NULL);
+		goto IL_017f;
 	}
 
-IL_014f:
+IL_0145:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:123>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:122>
+		bool L_35 = V_2;
+		if (L_35)
+		{
+			goto IL_017f;
+		}
+	}
+	{
+		bool L_36 = __this->___triggerPressedLastFrame;
+		if (!L_36)
+		{
+			goto IL_017f;
+		}
+	}
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:124>
+		float L_37 = __this->___triggerHoldTime;
+		if ((!(((float)L_37) < ((float)(0.5f)))))
+		{
+			goto IL_0174;
+		}
+	}
+	{
+		bool L_38 = __this->___isMenuOpen;
+		if (L_38)
+		{
+			goto IL_0174;
+		}
+	}
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:126>
+		bool L_39 = __this->___isHotMode;
+		HairdryerController_SetMode_m8B235D48BD6D7613B438510597AA334877A6944A(__this, (bool)((((int32_t)L_39) == ((int32_t)0))? 1 : 0), NULL);
+	}
+
+IL_0174:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:128>
 		__this->___triggerHoldTime = (0.0f);
 	}
 
-IL_015a:
+IL_017f:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:125>
-		bool L_35 = V_2;
-		__this->___triggerPressedLastFrame = L_35;
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:130>
+		bool L_40 = V_2;
+		__this->___triggerPressedLastFrame = L_40;
 	}
 
-IL_0161:
+IL_0186:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:128>
-		InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD* L_36 = (InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD*)(&__this->___handDevice);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:133>
+		InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD* L_41 = (InputDevice_t882EE3EE8A71D8F5F38BA3F9356A49F24510E8BD*)(&__this->___handDevice);
 		il2cpp_codegen_runtime_class_init_inline(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var);
-		InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 L_37 = ((CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_StaticFields*)il2cpp_codegen_static_fields_for(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var))->___secondaryButton;
-		bool L_38;
-		L_38 = InputDevice_TryGetFeatureValue_m24EC3B6C41AE4098269427232AD5F52E786BF884(L_36, L_37, (&V_3), NULL);
-		if (!L_38)
+		InputFeatureUsage_1_tE336B2F0B9AC721519BFA17A08D6353FD5221637 L_42 = ((CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_StaticFields*)il2cpp_codegen_static_fields_for(CommonUsages_t9208F514F1E77BE70AC53EFEC94D57EDDAF3B8E1_il2cpp_TypeInfo_var))->___secondaryButton;
+		bool L_43;
+		L_43 = InputDevice_TryGetFeatureValue_m24EC3B6C41AE4098269427232AD5F52E786BF884(L_41, L_42, (&V_3), NULL);
+		if (!L_43)
 		{
-			goto IL_0187;
+			goto IL_01ac;
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:130>
-		bool L_39 = V_3;
-		if (!L_39)
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:135>
+		bool L_44 = V_3;
+		if (!L_44)
 		{
-			goto IL_0187;
+			goto IL_01ac;
 		}
 	}
 	{
-		bool L_40 = __this->___isMenuOpen;
-		if (!L_40)
+		bool L_45 = __this->___isMenuOpen;
+		if (!L_45)
 		{
-			goto IL_0187;
+			goto IL_01ac;
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:130>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:135>
 		HairdryerController_ToggleMenu_m4D73F52E84B4016AE0FA6D3A70EA820ABE504095(__this, (bool)0, NULL);
 	}
 
-IL_0187:
+IL_01ac:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:132>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:137>
 		return;
 	}
 }
-// Method Definition Index: 102146
+// Method Definition Index: 101889
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E84B4016AE0FA6D3A70EA820ABE504095 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, bool ___0_open, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5696,10 +5769,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_2;
 	memset((&V_2), 0, sizeof(V_2));
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:136>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:141>
 		bool L_0 = ___0_open;
 		__this->___isMenuOpen = L_0;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:138>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:143>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = __this->___colorMenuUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -5710,12 +5783,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:140>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:145>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3 = __this->___colorMenuUI;
 		bool L_4 = ___0_open;
 		NullCheck(L_3);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_3, L_4, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:141>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:146>
 		bool L_5 = ___0_open;
 		if (!L_5)
 		{
@@ -5723,14 +5796,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:143>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:148>
 		Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* L_6;
 		L_6 = Camera_get_main_m52C992F18E05355ABB9EEB64A4BF2215E12762DF(NULL);
 		NullCheck(L_6);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_7;
 		L_7 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(L_6, NULL);
 		V_0 = L_7;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:144>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:149>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_8;
 		L_8 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
 		NullCheck(L_8);
@@ -5746,7 +5819,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_14;
 		L_14 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_9, L_13, NULL);
 		V_1 = L_14;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:145>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:150>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_15 = V_1;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_16;
 		L_16 = Vector3_get_up_m128AF3FDC820BF59D5DE86D973E7DE3F20C3AEBA_inline(NULL);
@@ -5756,7 +5829,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_19;
 		L_19 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_15, L_18, NULL);
 		V_1 = L_19;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:146>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:151>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_20 = __this->___colorMenuUI;
 		NullCheck(L_20);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_21;
@@ -5764,7 +5837,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_22 = V_1;
 		NullCheck(L_21);
 		Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156(L_21, L_22, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:148>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:153>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_23 = __this->___colorMenuUI;
 		NullCheck(L_23);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_24;
@@ -5779,9 +5852,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_28;
 		L_28 = Vector3_op_Subtraction_mE42023FF80067CB44A1D4A27EB7CF2B24CABB828_inline(L_25, L_27, NULL);
 		V_2 = L_28;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:149>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:154>
 		(&V_2)->___y = (0.0f);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:150>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:155>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_29 = V_2;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_30;
 		L_30 = Vector3_get_zero_m0C1249C3F25B1C70EAD3CC8B31259975A457AE39_inline(NULL);
@@ -5793,7 +5866,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:152>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:157>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_32 = __this->___colorMenuUI;
 		NullCheck(L_32);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_33;
@@ -5803,7 +5876,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 		L_35 = Quaternion_LookRotation_mDB2CCA75B8E1AB98104F2A6E1A1EA57D0D1298D7_inline(L_34, NULL);
 		NullCheck(L_33);
 		Transform_set_rotation_m61340DE74726CF0F9946743A727C4D444397331D(L_33, L_35, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:153>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:158>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_36 = __this->___colorMenuUI;
 		NullCheck(L_36);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_37;
@@ -5814,17 +5887,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_ToggleMenu_m4D73F52E
 
 IL_00e9:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:155>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:160>
 		HairdryerController_UpdateMenuUI_m02617C271CBD4BE1C8D2EB2A27D4A2BB7B26390F(__this, NULL);
 	}
 
 IL_00ef:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:158>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:163>
 		return;
 	}
 }
-// Method Definition Index: 102147
+// Method Definition Index: 101890
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateMenuUI_m02617C271CBD4BE1C8D2EB2A27D4A2BB7B26390F (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5834,7 +5907,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateMenuUI_m02617C
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:162>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:167>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = __this->___hotColorPanel;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -5845,7 +5918,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateMenuUI_m02617C
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:162>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:167>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = __this->___hotColorPanel;
 		bool L_3 = __this->___isHotMode;
 		NullCheck(L_2);
@@ -5854,7 +5927,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateMenuUI_m02617C
 
 IL_001f:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:163>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:168>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = __this->___coldColorPanel;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -5865,7 +5938,7 @@ IL_001f:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:163>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:168>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = __this->___coldColorPanel;
 		bool L_7 = __this->___isHotMode;
 		NullCheck(L_6);
@@ -5874,11 +5947,11 @@ IL_001f:
 
 IL_0041:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:164>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:169>
 		return;
 	}
 }
-// Method Definition Index: 102148
+// Method Definition Index: 101891
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_SetMode_m8B235D48BD6D7613B438510597AA334877A6944A (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, bool ___0_hot, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5893,10 +5966,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_SetMode_m8B235D48BD6
 	memset((&G_B4_0), 0, sizeof(G_B4_0));
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* G_B4_1 = NULL;
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:168>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:173>
 		bool L_0 = ___0_hot;
 		__this->___isHotMode = L_0;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:169>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:174>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_1 = __this->___dryerRoot;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -5907,7 +5980,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_SetMode_m8B235D48BD6
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:170>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:175>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_3 = __this->___dryerRoot;
 		bool L_4 = ___0_hot;
 		if (L_4)
@@ -5943,9 +6016,9 @@ IL_0045:
 
 IL_004a:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:172>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:177>
 		HairdryerController_UpdateParticleAndAudioState_m266D8BB61C1B77734BFFB09700BB4C4B9D81F400(__this, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:174>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:179>
 		bool L_9 = __this->___isMenuOpen;
 		if (!L_9)
 		{
@@ -5953,17 +6026,17 @@ IL_004a:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:174>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:179>
 		HairdryerController_UpdateMenuUI_m02617C271CBD4BE1C8D2EB2A27D4A2BB7B26390F(__this, NULL);
 	}
 
 IL_005e:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:175>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:180>
 		return;
 	}
 }
-// Method Definition Index: 102149
+// Method Definition Index: 101892
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleAndAudioState_m266D8BB61C1B77734BFFB09700BB4C4B9D81F400 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5973,7 +6046,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleAndAud
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:181>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:186>
 		bool L_0 = __this->___isActive;
 		if (!L_0)
 		{
@@ -5981,7 +6054,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleAndAud
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:183>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:188>
 		bool L_1 = __this->___isHotMode;
 		if (!L_1)
 		{
@@ -5989,7 +6062,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleAndAud
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:185>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:190>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_2 = __this->___coldParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -6000,7 +6073,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleAndAud
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:185>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:190>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_4 = __this->___coldParticles;
 		NullCheck(L_4);
 		ParticleSystem_Stop_m2D8D4967496EF0F5BFEF679C49A9E65A9646C423(L_4, NULL);
@@ -6008,7 +6081,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleAndAud
 
 IL_0029:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:186>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:191>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_5 = __this->___hotParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_6;
@@ -6019,7 +6092,7 @@ IL_0029:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:186>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:191>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_7 = __this->___hotParticles;
 		NullCheck(L_7);
 		ParticleSystem_Play_mD943E601BFE16CB9BB5D1F5E6AED5C36F5F11EF5(L_7, NULL);
@@ -6028,7 +6101,7 @@ IL_0029:
 
 IL_0044:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:190>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:195>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_8 = __this->___hotParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_9;
@@ -6039,7 +6112,7 @@ IL_0044:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:190>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:195>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_10 = __this->___hotParticles;
 		NullCheck(L_10);
 		ParticleSystem_Stop_m2D8D4967496EF0F5BFEF679C49A9E65A9646C423(L_10, NULL);
@@ -6047,7 +6120,7 @@ IL_0044:
 
 IL_005d:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:191>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:196>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_11 = __this->___coldParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_12;
@@ -6058,7 +6131,7 @@ IL_005d:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:191>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:196>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_13 = __this->___coldParticles;
 		NullCheck(L_13);
 		ParticleSystem_Play_mD943E601BFE16CB9BB5D1F5E6AED5C36F5F11EF5(L_13, NULL);
@@ -6067,7 +6140,7 @@ IL_005d:
 
 IL_0078:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:196>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:201>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_14 = __this->___hotParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_15;
@@ -6078,7 +6151,7 @@ IL_0078:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:196>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:201>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_16 = __this->___hotParticles;
 		NullCheck(L_16);
 		ParticleSystem_Stop_m2D8D4967496EF0F5BFEF679C49A9E65A9646C423(L_16, NULL);
@@ -6086,7 +6159,7 @@ IL_0078:
 
 IL_0091:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:197>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:202>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_17 = __this->___coldParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_18;
@@ -6097,7 +6170,7 @@ IL_0091:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:197>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:202>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_19 = __this->___coldParticles;
 		NullCheck(L_19);
 		ParticleSystem_Stop_m2D8D4967496EF0F5BFEF679C49A9E65A9646C423(L_19, NULL);
@@ -6105,197 +6178,203 @@ IL_0091:
 
 IL_00aa:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:201>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:206>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_20 = __this->___audioSource;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_21;
 		L_21 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_20, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_21)
+		if (L_21)
 		{
-			goto IL_00b9;
+			goto IL_00c6;
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:201>
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_22 = __this->___loopClip;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_23;
+		L_23 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_22, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_23)
+		{
+			goto IL_00c7;
+		}
+	}
+
+IL_00c6:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:206>
 		return;
 	}
 
-IL_00b9:
-	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:203>
-		bool L_22 = __this->___isActive;
-		if (!L_22)
-		{
-			goto IL_016d;
-		}
-	}
-	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:206>
-		bool L_23 = __this->___wasActive;
-		if (L_23)
-		{
-			goto IL_00f1;
-		}
-	}
-	{
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_24 = __this->___startupClip;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_25;
-		L_25 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_24, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_25)
-		{
-			goto IL_00f1;
-		}
-	}
+IL_00c7:
 	{
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:208>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_26 = __this->___audioSource;
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_27 = __this->___startupClip;
-		float L_28 = __this->___volume;
-		NullCheck(L_26);
-		AudioSource_PlayOneShot_mF6FE95C58996B38EF6E7F7482F95F5E15E0AB30B(L_26, L_27, L_28, NULL);
+		bool L_24 = __this->___isActive;
+		if (!L_24)
+		{
+			goto IL_0160;
+		}
 	}
-
-IL_00f1:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:210>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_25 = __this->___audioSource;
+		NullCheck(L_25);
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_26;
+		L_26 = AudioSource_get_clip_m4F5027066F9FC44B44192713142B0C277BB418FE(L_25, NULL);
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_27 = __this->___loopClip;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_28;
+		L_28 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_26, L_27, NULL);
+		if (!L_28)
+		{
+			goto IL_0122;
+		}
+	}
 	{
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:212>
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_29 = __this->___loopClip;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_30;
-		L_30 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_29, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_30)
-		{
-			goto IL_01a5;
-		}
-	}
-	{
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_29 = __this->___audioSource;
+		NullCheck(L_29);
+		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_29, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:213>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_30 = __this->___audioSource;
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_31 = __this->___loopClip;
+		NullCheck(L_30);
+		AudioSource_set_clip_mFF441895E274286C88D9C75ED5CA1B1B39528D70(L_30, L_31, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:214>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_32 = __this->___audioSource;
+		NullCheck(L_32);
+		AudioSource_set_loop_m834A590939D8456008C0F897FD80B0ECFFB7FE56(L_32, (bool)1, NULL);
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:215>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_31 = __this->___audioSource;
-		NullCheck(L_31);
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_32;
-		L_32 = AudioSource_get_clip_m4F5027066F9FC44B44192713142B0C277BB418FE(L_31, NULL);
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_33 = __this->___loopClip;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_34;
-		L_34 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_32, L_33, NULL);
-		if (!L_34)
-		{
-			goto IL_0142;
-		}
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_33 = __this->___audioSource;
+		NullCheck(L_33);
+		AudioSource_set_volume_mD902BBDBBDE0E3C148609BF3C05096148E90F2C0(L_33, (0.0f), NULL);
 	}
+
+IL_0122:
 	{
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:217>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_35 = __this->___audioSource;
-		NullCheck(L_35);
-		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_35, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:218>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_36 = __this->___audioSource;
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_37 = __this->___loopClip;
-		NullCheck(L_36);
-		AudioSource_set_clip_mFF441895E274286C88D9C75ED5CA1B1B39528D70(L_36, L_37, NULL);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_34 = __this->___audioSource;
+		NullCheck(L_34);
+		bool L_35;
+		L_35 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_34, NULL);
+		if (L_35)
+		{
+			goto IL_017a;
+		}
+	}
+	{
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:219>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_36 = __this->___audioSource;
+		NullCheck(L_36);
+		Behaviour_set_enabled_mF1DCFE60EB09E0529FE9476CA804A3AA2D72B16A(L_36, (bool)1, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:220>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_37 = __this->___audioSource;
+		NullCheck(L_37);
+		AudioSource_set_mute_m6407E0AEE7F088AC69BD8C1D270C2B2049769B09(L_37, (bool)0, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:221>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_38 = __this->___audioSource;
 		NullCheck(L_38);
-		AudioSource_set_loop_m834A590939D8456008C0F897FD80B0ECFFB7FE56(L_38, (bool)1, NULL);
+		AudioSource_Play_m95DF07111C61D0E0F00257A00384D31531D590C3(L_38, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:222>
+		RuntimeObject* L_39;
+		L_39 = HairdryerController_FadeIn_m612C155E896E9434F61AFA328744ABEA5EEA0AB8(__this, NULL);
+		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_40;
+		L_40 = MonoBehaviour_StartCoroutine_m4CAFF732AA28CD3BDC5363B44A863575530EC812(__this, L_39, NULL);
+		return;
 	}
 
-IL_0142:
+IL_0160:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:222>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_39 = __this->___audioSource;
-		NullCheck(L_39);
-		bool L_40;
-		L_40 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_39, NULL);
-		if (L_40)
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:227>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_41 = __this->___audioSource;
+		NullCheck(L_41);
+		bool L_42;
+		L_42 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_41, NULL);
+		if (!L_42)
 		{
-			goto IL_01a5;
+			goto IL_017a;
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:224>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_41 = __this->___audioSource;
-		float L_42 = __this->___volume;
-		NullCheck(L_41);
-		AudioSource_set_volume_mD902BBDBBDE0E3C148609BF3C05096148E90F2C0(L_41, L_42, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:225>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_43 = __this->___audioSource;
-		NullCheck(L_43);
-		AudioSource_Play_m95DF07111C61D0E0F00257A00384D31531D590C3(L_43, NULL);
-		goto IL_01a5;
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:229>
+		RuntimeObject* L_43;
+		L_43 = HairdryerController_FadeOut_mC0B7B031C5F833E85E5F82DF8FA76405F904D411(__this, NULL);
+		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_44;
+		L_44 = MonoBehaviour_StartCoroutine_m4CAFF732AA28CD3BDC5363B44A863575530EC812(__this, L_43, NULL);
 	}
 
-IL_016d:
+IL_017a:
 	{
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:232>
-		bool L_44 = __this->___wasActive;
-		if (!L_44)
-		{
-			goto IL_019a;
-		}
-	}
-	{
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_45 = __this->___shutdownClip;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_46;
-		L_46 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_45, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_46)
-		{
-			goto IL_019a;
-		}
-	}
-	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:234>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_47 = __this->___audioSource;
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_48 = __this->___shutdownClip;
-		float L_49 = __this->___volume;
-		NullCheck(L_47);
-		AudioSource_PlayOneShot_mF6FE95C58996B38EF6E7F7482F95F5E15E0AB30B(L_47, L_48, L_49, NULL);
-	}
-
-IL_019a:
-	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:237>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_50 = __this->___audioSource;
-		NullCheck(L_50);
-		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_50, NULL);
-	}
-
-IL_01a5:
-	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:240>
-		bool L_51 = __this->___isActive;
-		__this->___wasActive = L_51;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:241>
 		return;
 	}
 }
-// Method Definition Index: 102150
+// Method Definition Index: 101893
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* HairdryerController_FadeIn_m612C155E896E9434F61AFA328744ABEA5EEA0AB8 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	{
+		U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E* L_0 = (U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E*)il2cpp_codegen_object_new(U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E_il2cpp_TypeInfo_var);
+		U3CFadeInU3Ed__40__ctor_m60FB49A70853FBF01A1E78568351C8BF53361CB8(L_0, 0, NULL);
+		U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E* L_1 = L_0;
+		NullCheck(L_1);
+		L_1->___U3CU3E4__this = __this;
+		Il2CppCodeGenWriteBarrier((void**)(&L_1->___U3CU3E4__this), (void*)__this);
+		return L_1;
+	}
+}
+// Method Definition Index: 101894
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* HairdryerController_FadeOut_mC0B7B031C5F833E85E5F82DF8FA76405F904D411 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	{
+		U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084* L_0 = (U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084*)il2cpp_codegen_object_new(U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084_il2cpp_TypeInfo_var);
+		U3CFadeOutU3Ed__41__ctor_m1AFABF2E761B70A49DF1093A87EC26772B35A222(L_0, 0, NULL);
+		U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084* L_1 = L_0;
+		NullCheck(L_1);
+		L_1->___U3CU3E4__this = __this;
+		Il2CppCodeGenWriteBarrier((void**)(&L_1->___U3CU3E4__this), (void*)__this);
+		return L_1;
+	}
+}
+// Method Definition Index: 101895
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_SetHotColor_m988C2D5BA41C641211B393E08D6BD5AF6267BF3A (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_newColor, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:245>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:270>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_0 = ___0_newColor;
 		__this->___hotColor = L_0;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:246>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:271>
 		HairdryerController_UpdateParticleColors_m239E9138FCBEB8A01FA244CC0271B04BC2E5AA81(__this, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:247>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:272>
 		return;
 	}
 }
-// Method Definition Index: 102151
+// Method Definition Index: 101896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_SetColdColor_m4D0077986CA237E1A66B21DBA2A3FDB4D7334E4F (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_newColor, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:251>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:276>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_0 = ___0_newColor;
 		__this->___coldColor = L_0;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:252>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:277>
 		HairdryerController_UpdateParticleColors_m239E9138FCBEB8A01FA244CC0271B04BC2E5AA81(__this, NULL);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:253>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:278>
 		return;
 	}
 }
-// Method Definition Index: 102152
+// Method Definition Index: 101897
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleColors_m239E9138FCBEB8A01FA244CC0271B04BC2E5AA81 (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6309,7 +6388,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleColors
 	MainModule_tC7ECD8330C14B0808478A748048988A6085CE2A9 V_1;
 	memset((&V_1), 0, sizeof(V_1));
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:257>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:282>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_0 = __this->___hotParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -6320,13 +6399,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleColors
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:259>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:284>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_2 = __this->___hotParticles;
 		NullCheck(L_2);
 		MainModule_tC7ECD8330C14B0808478A748048988A6085CE2A9 L_3;
 		L_3 = ParticleSystem_get_main_mD86DFCD96150E2CE760CD2F37052BB3BCA33C189(L_2, NULL);
 		V_0 = L_3;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:260>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:285>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_4 = __this->___hotColor;
 		MinMaxGradient_tFF31B8EC2855D0074AB86E8B37BEA6609070AC69 L_5;
 		L_5 = MinMaxGradient_op_Implicit_mAA6154D6644E72BBA49EB34DC957538EE929DE02(L_4, NULL);
@@ -6335,7 +6414,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController_UpdateParticleColors
 
 IL_002c:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:262>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:287>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_6 = __this->___coldParticles;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -6346,13 +6425,13 @@ IL_002c:
 		}
 	}
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:264>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:289>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_8 = __this->___coldParticles;
 		NullCheck(L_8);
 		MainModule_tC7ECD8330C14B0808478A748048988A6085CE2A9 L_9;
 		L_9 = ParticleSystem_get_main_mD86DFCD96150E2CE760CD2F37052BB3BCA33C189(L_8, NULL);
 		V_1 = L_9;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:265>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:290>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_10 = __this->___coldColor;
 		MinMaxGradient_tFF31B8EC2855D0074AB86E8B37BEA6609070AC69 L_11;
 		L_11 = MinMaxGradient_op_Implicit_mAA6154D6644E72BBA49EB34DC957538EE929DE02(L_10, NULL);
@@ -6361,28 +6440,30 @@ IL_002c:
 
 IL_0058:
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:267>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:292>
 		return;
 	}
 }
-// Method Definition Index: 102153
+// Method Definition Index: 101898
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController__ctor_mD4C29D0A07F2CB3DC5508271979C42F0A3B7E5CB (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:8>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:9>
 		__this->___handType = 1;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:23>
-		__this->___menuDistance = (0.5f);
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:24>
+		__this->___menuDistance = (0.5f);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:25>
 		__this->___menuVerticalOffset = (-0.100000001f);
 		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:32>
 		__this->___volume = (0.800000012f);
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:39>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:34>
+		__this->___fadeDuration = (0.300000012f);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:41>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_0;
 		memset((&L_0), 0, sizeof(L_0));
 		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_0), (1.0f), (0.200000003f), (0.0f), NULL);
 		__this->___hotColor = L_0;
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:40>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:42>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_1;
 		memset((&L_1), 0, sizeof(L_1));
 		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_1), (0.200000003f), (0.600000024f), (1.0f), NULL);
@@ -6407,7 +6488,350 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HairdryerController__ctor_mD4C29D0A07F2C
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102154
+// Method Definition Index: 101899
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFadeInU3Ed__40__ctor_m60FB49A70853FBF01A1E78568351C8BF53361CB8 (U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2(__this, NULL);
+		int32_t L_0 = ___0_U3CU3E1__state;
+		__this->___U3CU3E1__state = L_0;
+		return;
+	}
+}
+// Method Definition Index: 101900
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFadeInU3Ed__40_System_IDisposable_Dispose_m3F7F86727FE725180FB5FD67CF45E1053B411986 (U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		return;
+	}
+}
+// Method Definition Index: 101901
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CFadeInU3Ed__40_MoveNext_m35B43EC46C0D591218740AB3D5283857F6351C01 (U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E* __this, const RuntimeMethod* method) 
+{
+	int32_t V_0 = 0;
+	HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* V_1 = NULL;
+	{
+		int32_t L_0 = __this->___U3CU3E1__state;
+		V_0 = L_0;
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_1 = __this->___U3CU3E4__this;
+		V_1 = L_1;
+		int32_t L_2 = V_0;
+		if (!L_2)
+		{
+			goto IL_001a;
+		}
+	}
+	{
+		int32_t L_3 = V_0;
+		if ((((int32_t)L_3) == ((int32_t)1)))
+		{
+			goto IL_00a1;
+		}
+	}
+	{
+		return (bool)0;
+	}
+
+IL_001a:
+	{
+		__this->___U3CU3E1__state = (-1);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:236>
+		__this->___U3CstartVolumeU3E5__2 = (0.0f);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:237>
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_4 = V_1;
+		NullCheck(L_4);
+		float L_5 = L_4->___volume;
+		__this->___U3CendVolumeU3E5__3 = L_5;
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:238>
+		__this->___U3CelapsedU3E5__4 = (0.0f);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:240>
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_6 = V_1;
+		NullCheck(L_6);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_7 = L_6->___audioSource;
+		float L_8 = __this->___U3CstartVolumeU3E5__2;
+		NullCheck(L_7);
+		AudioSource_set_volume_mD902BBDBBDE0E3C148609BF3C05096148E90F2C0(L_7, L_8, NULL);
+		goto IL_00a8;
+	}
+
+IL_0056:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:244>
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_9 = V_1;
+		NullCheck(L_9);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_10 = L_9->___audioSource;
+		float L_11 = __this->___U3CstartVolumeU3E5__2;
+		float L_12 = __this->___U3CendVolumeU3E5__3;
+		float L_13 = __this->___U3CelapsedU3E5__4;
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_14 = V_1;
+		NullCheck(L_14);
+		float L_15 = L_14->___fadeDuration;
+		float L_16;
+		L_16 = Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline(L_11, L_12, ((float)(L_13/L_15)), NULL);
+		NullCheck(L_10);
+		AudioSource_set_volume_mD902BBDBBDE0E3C148609BF3C05096148E90F2C0(L_10, L_16, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:245>
+		float L_17 = __this->___U3CelapsedU3E5__4;
+		float L_18;
+		L_18 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		__this->___U3CelapsedU3E5__4 = ((float)il2cpp_codegen_add(L_17, L_18));
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:246>
+		__this->___U3CU3E2__current = NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CU3E2__current), (void*)NULL);
+		__this->___U3CU3E1__state = 1;
+		return (bool)1;
+	}
+
+IL_00a1:
+	{
+		__this->___U3CU3E1__state = (-1);
+	}
+
+IL_00a8:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:242>
+		float L_19 = __this->___U3CelapsedU3E5__4;
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_20 = V_1;
+		NullCheck(L_20);
+		float L_21 = L_20->___fadeDuration;
+		if ((!(((float)L_19) < ((float)L_21))))
+		{
+			goto IL_00be;
+		}
+	}
+	{
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_22 = V_1;
+		NullCheck(L_22);
+		bool L_23 = L_22->___isActive;
+		if (L_23)
+		{
+			goto IL_0056;
+		}
+	}
+
+IL_00be:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:249>
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_24 = V_1;
+		NullCheck(L_24);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_25 = L_24->___audioSource;
+		float L_26 = __this->___U3CendVolumeU3E5__3;
+		NullCheck(L_25);
+		AudioSource_set_volume_mD902BBDBBDE0E3C148609BF3C05096148E90F2C0(L_25, L_26, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:250>
+		return (bool)0;
+	}
+}
+// Method Definition Index: 101902
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFadeInU3Ed__40_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m991A6C9F927DC95A8A999E4D8F5DB81FC1D66A97 (U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		RuntimeObject* L_0 = __this->___U3CU3E2__current;
+		return L_0;
+	}
+}
+// Method Definition Index: 101903
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFadeInU3Ed__40_System_Collections_IEnumerator_Reset_m732CACD986803CBB3E903912A125E30503F7EFA4 (U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A* L_0 = (NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A_il2cpp_TypeInfo_var)));
+		NotSupportedException__ctor_m1398D0CDE19B36AA3DE9392879738C1EA2439CDF(L_0, NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CFadeInU3Ed__40_System_Collections_IEnumerator_Reset_m732CACD986803CBB3E903912A125E30503F7EFA4_RuntimeMethod_var)));
+	}
+}
+// Method Definition Index: 101904
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFadeInU3Ed__40_System_Collections_IEnumerator_get_Current_m89F9D5D1B1B58EA3499527E66D781A985C94F5F6 (U3CFadeInU3Ed__40_t0FF32FBE7E0856137A48172C4BBC76DDD186F81E* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		RuntimeObject* L_0 = __this->___U3CU3E2__current;
+		return L_0;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 101905
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFadeOutU3Ed__41__ctor_m1AFABF2E761B70A49DF1093A87EC26772B35A222 (U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2(__this, NULL);
+		int32_t L_0 = ___0_U3CU3E1__state;
+		__this->___U3CU3E1__state = L_0;
+		return;
+	}
+}
+// Method Definition Index: 101906
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFadeOutU3Ed__41_System_IDisposable_Dispose_mF367C7040B9EF6A6E228A6D916D74F2A1A363616 (U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		return;
+	}
+}
+// Method Definition Index: 101907
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CFadeOutU3Ed__41_MoveNext_m917C085723E01952433E9C0C91E59234A3376752 (U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084* __this, const RuntimeMethod* method) 
+{
+	int32_t V_0 = 0;
+	HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* V_1 = NULL;
+	{
+		int32_t L_0 = __this->___U3CU3E1__state;
+		V_0 = L_0;
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_1 = __this->___U3CU3E4__this;
+		V_1 = L_1;
+		int32_t L_2 = V_0;
+		if (!L_2)
+		{
+			goto IL_0017;
+		}
+	}
+	{
+		int32_t L_3 = V_0;
+		if ((((int32_t)L_3) == ((int32_t)1)))
+		{
+			goto IL_0086;
+		}
+	}
+	{
+		return (bool)0;
+	}
+
+IL_0017:
+	{
+		__this->___U3CU3E1__state = (-1);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:254>
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_4 = V_1;
+		NullCheck(L_4);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_5 = L_4->___audioSource;
+		NullCheck(L_5);
+		float L_6;
+		L_6 = AudioSource_get_volume_m9CCF33BC636562EA282FDE07463B547D70134EE3(L_5, NULL);
+		__this->___U3CstartVolumeU3E5__2 = L_6;
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:255>
+		__this->___U3CelapsedU3E5__3 = (0.0f);
+		goto IL_008d;
+	}
+
+IL_003c:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:259>
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_7 = V_1;
+		NullCheck(L_7);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_8 = L_7->___audioSource;
+		float L_9 = __this->___U3CstartVolumeU3E5__2;
+		float L_10 = __this->___U3CelapsedU3E5__3;
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_11 = V_1;
+		NullCheck(L_11);
+		float L_12 = L_11->___fadeDuration;
+		float L_13;
+		L_13 = Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline(L_9, (0.0f), ((float)(L_10/L_12)), NULL);
+		NullCheck(L_8);
+		AudioSource_set_volume_mD902BBDBBDE0E3C148609BF3C05096148E90F2C0(L_8, L_13, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:260>
+		float L_14 = __this->___U3CelapsedU3E5__3;
+		float L_15;
+		L_15 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		__this->___U3CelapsedU3E5__3 = ((float)il2cpp_codegen_add(L_14, L_15));
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:261>
+		__this->___U3CU3E2__current = NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CU3E2__current), (void*)NULL);
+		__this->___U3CU3E1__state = 1;
+		return (bool)1;
+	}
+
+IL_0086:
+	{
+		__this->___U3CU3E1__state = (-1);
+	}
+
+IL_008d:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:257>
+		float L_16 = __this->___U3CelapsedU3E5__3;
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_17 = V_1;
+		NullCheck(L_17);
+		float L_18 = L_17->___fadeDuration;
+		if ((!(((float)L_16) < ((float)L_18))))
+		{
+			goto IL_00a3;
+		}
+	}
+	{
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_19 = V_1;
+		NullCheck(L_19);
+		bool L_20 = L_19->___isActive;
+		if (!L_20)
+		{
+			goto IL_003c;
+		}
+	}
+
+IL_00a3:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:264>
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_21 = V_1;
+		NullCheck(L_21);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_22 = L_21->___audioSource;
+		NullCheck(L_22);
+		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_22, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:265>
+		HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* L_23 = V_1;
+		NullCheck(L_23);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_24 = L_23->___audioSource;
+		float L_25 = __this->___U3CstartVolumeU3E5__2;
+		NullCheck(L_24);
+		AudioSource_set_volume_mD902BBDBBDE0E3C148609BF3C05096148E90F2C0(L_24, L_25, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:266>
+		return (bool)0;
+	}
+}
+// Method Definition Index: 101908
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFadeOutU3Ed__41_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m8B094CECB5C5401C77FCCF4A3D5F84098C009BB0 (U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		RuntimeObject* L_0 = __this->___U3CU3E2__current;
+		return L_0;
+	}
+}
+// Method Definition Index: 101909
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFadeOutU3Ed__41_System_Collections_IEnumerator_Reset_mE23F4956AD022C75C91AC578BA4A5CD521F971DD (U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A* L_0 = (NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A_il2cpp_TypeInfo_var)));
+		NotSupportedException__ctor_m1398D0CDE19B36AA3DE9392879738C1EA2439CDF(L_0, NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CFadeOutU3Ed__41_System_Collections_IEnumerator_Reset_mE23F4956AD022C75C91AC578BA4A5CD521F971DD_RuntimeMethod_var)));
+	}
+}
+// Method Definition Index: 101910
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFadeOutU3Ed__41_System_Collections_IEnumerator_get_Current_m683CA100AACD79F30E73C862AC739A343BEE6FD1 (U3CFadeOutU3Ed__41_t7BBBE892E3045B0E640A2EB3F8D0DD3B5B54F084* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		RuntimeObject* L_0 = __this->___U3CU3E2__current;
+		return L_0;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 101911
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MeshColorController_Start_m99366AB1F48BB49A00A17ABF04177FD197D5AFD6 (MeshColorController_t9525138A1FCE59F56C3C21BEAD525CE983AD64DE* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6508,7 +6932,7 @@ IL_0084:
 		return;
 	}
 }
-// Method Definition Index: 102155
+// Method Definition Index: 101912
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MeshColorController_Update_mC125D55FDE94502D0F1A74E427A2DC181A096C19 (MeshColorController_t9525138A1FCE59F56C3C21BEAD525CE983AD64DE* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6873,7 +7297,7 @@ IL_01f1:
 		return;
 	}
 }
-// Method Definition Index: 102156
+// Method Definition Index: 101913
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MeshColorController__ctor_m55BCA9D1CB23DE927ED110EB1AFE747892F38A0A (MeshColorController_t9525138A1FCE59F56C3C21BEAD525CE983AD64DE* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6909,7 +7333,153 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MeshColorController__ctor_m55BCA9D1CB23D
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102157
+// Method Definition Index: 101914
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StepSoundController_Start_m66F356FD7383EEDF40D9C20EDC587004B42BF804 (StepSoundController_t61DB003C695EF7FD7EA31B6B38BBBDB9A7911D72* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Component_GetComponent_TisAudioSource_t871AC2272F896738252F04EE949AEF5B241D3299_m42DA4DEA19EB60D80CBED7413ADEB27FA033C77B_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Component_GetComponent_TisCharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A_m96B48A644EDC97C5C82F154D1FEA551B2E392040_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:14>
+		CharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A* L_0;
+		L_0 = Component_GetComponent_TisCharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A_m96B48A644EDC97C5C82F154D1FEA551B2E392040(__this, Component_GetComponent_TisCharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A_m96B48A644EDC97C5C82F154D1FEA551B2E392040_RuntimeMethod_var);
+		__this->___characterController = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___characterController), (void*)L_0);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:16>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_1 = __this->___audioSource;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_2;
+		L_2 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_1, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_2)
+		{
+			goto IL_0026;
+		}
+	}
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:17>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_3;
+		L_3 = Component_GetComponent_TisAudioSource_t871AC2272F896738252F04EE949AEF5B241D3299_m42DA4DEA19EB60D80CBED7413ADEB27FA033C77B(__this, Component_GetComponent_TisAudioSource_t871AC2272F896738252F04EE949AEF5B241D3299_m42DA4DEA19EB60D80CBED7413ADEB27FA033C77B_RuntimeMethod_var);
+		__this->___audioSource = L_3;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___audioSource), (void*)L_3);
+	}
+
+IL_0026:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:19>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_4 = __this->___audioSource;
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_5 = __this->___movementLoopSound;
+		NullCheck(L_4);
+		AudioSource_set_clip_mFF441895E274286C88D9C75ED5CA1B1B39528D70(L_4, L_5, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:20>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_6 = __this->___audioSource;
+		NullCheck(L_6);
+		AudioSource_set_loop_m834A590939D8456008C0F897FD80B0ECFFB7FE56(L_6, (bool)1, NULL);
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:21>
+		return;
+	}
+}
+// Method Definition Index: 101915
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StepSoundController_Update_m1DA50297C9B2BC7196A597AB2B7A7193A95A4FD1 (StepSoundController_t61DB003C695EF7FD7EA31B6B38BBBDB9A7911D72* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:26>
+		CharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A* L_0 = __this->___characterController;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_1;
+		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_1)
+		{
+			goto IL_0041;
+		}
+	}
+	{
+		CharacterController_t847C1A2719F60547D7D6077B648D6CE2D1EF3A6A* L_2 = __this->___characterController;
+		NullCheck(L_2);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_3;
+		L_3 = CharacterController_get_velocity_mD385DA9478B1FDCB0E9B2D2CA3647B85F1928C8C(L_2, NULL);
+		V_0 = L_3;
+		float L_4;
+		L_4 = Vector3_get_magnitude_mF0D6017E90B345F1F52D1CC564C640F1A847AF2D_inline((&V_0), NULL);
+		if ((!(((float)L_4) > ((float)(0.100000001f)))))
+		{
+			goto IL_0041;
+		}
+	}
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:28>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_5 = __this->___audioSource;
+		NullCheck(L_5);
+		bool L_6;
+		L_6 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_5, NULL);
+		if (L_6)
+		{
+			goto IL_0059;
+		}
+	}
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:30>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_7 = __this->___audioSource;
+		NullCheck(L_7);
+		AudioSource_Play_m95DF07111C61D0E0F00257A00384D31531D590C3(L_7, NULL);
+		return;
+	}
+
+IL_0041:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:35>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_8 = __this->___audioSource;
+		NullCheck(L_8);
+		bool L_9;
+		L_9 = AudioSource_get_isPlaying_mC203303F2F7146B2C056CB47B9391463FDF408FC(L_8, NULL);
+		if (!L_9)
+		{
+			goto IL_0059;
+		}
+	}
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:37>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_10 = __this->___audioSource;
+		NullCheck(L_10);
+		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_10, NULL);
+	}
+
+IL_0059:
+	{
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/StepSoundController.cs:40>
+		return;
+	}
+}
+// Method Definition Index: 101916
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StepSoundController__ctor_m1DCBE1A08EAD72FAAA91185D2FBFEABCDB8C00B7 (StepSoundController_t61DB003C695EF7FD7EA31B6B38BBBDB9A7911D72* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E(__this, NULL);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 101917
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnchorVisuals_Start_m84A5BBC02FFBE8BF40D0A3E2D7B36D1FD701DED6 (AnchorVisuals_t506C676A735B94AD2F7832EDF49F77B8564E573A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6975,7 +7545,7 @@ IL_0035:
 		return;
 	}
 }
-// Method Definition Index: 102158
+// Method Definition Index: 101918
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnchorVisuals_Update_mD2CF52D5A41427FB49A899A2478D687B470A7EDE (AnchorVisuals_t506C676A735B94AD2F7832EDF49F77B8564E573A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6999,7 +7569,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnchorVisuals_Update_mD2CF52D5A41427FB49
 		return;
 	}
 }
-// Method Definition Index: 102159
+// Method Definition Index: 101919
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnchorVisuals_OnAnchorEnter_mE9B77E39B80360DFB9B413B1749CF416F2486E3C (AnchorVisuals_t506C676A735B94AD2F7832EDF49F77B8564E573A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7110,7 +7680,7 @@ IL_0072:
 		return;
 	}
 }
-// Method Definition Index: 102160
+// Method Definition Index: 101920
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnchorVisuals_OnAnchorExit_m46DB1144C80EA09930E35E537ADE10D62216F350 (AnchorVisuals_t506C676A735B94AD2F7832EDF49F77B8564E573A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7215,7 +7785,7 @@ IL_0061:
 		return;
 	}
 }
-// Method Definition Index: 102161
+// Method Definition Index: 101921
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnchorVisuals_HideArrowOnTeleport_mAF2775EAD028A9913AECE46CA85A21020EDB1A9D (AnchorVisuals_t506C676A735B94AD2F7832EDF49F77B8564E573A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -7229,7 +7799,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnchorVisuals_HideArrowOnTeleport_mAF277
 		return;
 	}
 }
-// Method Definition Index: 102162
+// Method Definition Index: 101922
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnchorVisuals__ctor_m33BE9FB784CF00841C8359369FF41EC9DD425E67 (AnchorVisuals_t506C676A735B94AD2F7832EDF49F77B8564E573A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -7249,7 +7819,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AnchorVisuals__ctor_m33BE9FB784CF00841C8
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102163
+// Method Definition Index: 101923
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve_Awake_mB49A15D7FA935094EF77C19851E57949E800FD32 (BezierCurve_t43BBB6AA7BF6D3B9638D5CBB500FC809A7AF2AC2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7290,7 +7860,7 @@ IL_001a:
 		return;
 	}
 }
-// Method Definition Index: 102164
+// Method Definition Index: 101924
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve_OnEnable_m1D63BC7A9B05274B8FB1442F6F260926976C02F3 (BezierCurve_t43BBB6AA7BF6D3B9638D5CBB500FC809A7AF2AC2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7313,7 +7883,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve_OnEnable_m1D63BC7A9B05274B8F
 		return;
 	}
 }
-// Method Definition Index: 102165
+// Method Definition Index: 101925
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve_OnDisable_m83B0645C14AEF9A8A631192A9DADF9AD9C1613F1 (BezierCurve_t43BBB6AA7BF6D3B9638D5CBB500FC809A7AF2AC2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7334,7 +7904,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve_OnDisable_m83B0645C14AEF9A8A
 		return;
 	}
 }
-// Method Definition Index: 102166
+// Method Definition Index: 101926
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve_OnBeforeRender_mAC5F36C0A5EA622C0E30384A7ADE90D72BB535F3 (BezierCurve_t43BBB6AA7BF6D3B9638D5CBB500FC809A7AF2AC2* __this, const RuntimeMethod* method) 
 {
 	{
@@ -7365,7 +7935,7 @@ IL_0017:
 		return;
 	}
 }
-// Method Definition Index: 102167
+// Method Definition Index: 101927
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve_Update_m0D27C858A0CAC12AA9194F35C6524D2CB3EA089C (BezierCurve_t43BBB6AA7BF6D3B9638D5CBB500FC809A7AF2AC2* __this, const RuntimeMethod* method) 
 {
 	{
@@ -7410,7 +7980,7 @@ IL_0025:
 		return;
 	}
 }
-// Method Definition Index: 102168
+// Method Definition Index: 101928
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve_DrawCurve_mCFB656A65F8002B3B9B9A03791E10C61736E6BEA (BezierCurve_t43BBB6AA7BF6D3B9638D5CBB500FC809A7AF2AC2* __this, const RuntimeMethod* method) 
 {
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
@@ -7610,7 +8180,7 @@ IL_0148:
 		return;
 	}
 }
-// Method Definition Index: 102169
+// Method Definition Index: 101929
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 BezierCurve_CalculateCubicBezierPoint_m9EB641B7C3156DFA8118FB4CF153E9CA01D8FA71 (float ___0_t, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___1_p0, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___2_p1, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___3_p2, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___4_p3, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -7667,7 +8237,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A
 		return L_24;
 	}
 }
-// Method Definition Index: 102170
+// Method Definition Index: 101930
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve_AnimateCurve_m7D19797535EDBC8A51C526C4FFBEB257536309F9 (BezierCurve_t43BBB6AA7BF6D3B9638D5CBB500FC809A7AF2AC2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7760,7 +8330,7 @@ IL_00af:
 		return;
 	}
 }
-// Method Definition Index: 102171
+// Method Definition Index: 101931
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve__ctor_m00317F17289DF5D603287D3292B341A75BAAF214 (BezierCurve_t43BBB6AA7BF6D3B9638D5CBB500FC809A7AF2AC2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7809,7 +8379,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BezierCurve__ctor_m00317F17289DF5D603287
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102172
+// Method Definition Index: 101932
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_Awake_m4F1B3C8A10093528C844465D875FF7CCB7C7F2F4 (BooleanToggleVisualsController_t8DA583A8B9BE4C4A10D8386FC016EBC57FCE884A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7865,7 +8435,7 @@ IL_0051:
 		return;
 	}
 }
-// Method Definition Index: 102173
+// Method Definition Index: 101933
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_OnEnable_mDE6834ED01E1E74C81DAE601F7BD86E59B219F53 (BooleanToggleVisualsController_t8DA583A8B9BE4C4A10D8386FC016EBC57FCE884A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -7879,7 +8449,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_OnEnable_
 		return;
 	}
 }
-// Method Definition Index: 102174
+// Method Definition Index: 101934
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_UnityEngine_EventSystems_IPointerEnterHandler_OnPointerEnter_mD62237E80D277FAD98893128EB80C55A68A02BA5 (BooleanToggleVisualsController_t8DA583A8B9BE4C4A10D8386FC016EBC57FCE884A* __this, PointerEventData_t9670F3C7D823CCB738A1604C72A1EB90292396FB* ___0_eventData, const RuntimeMethod* method) 
 {
 	{
@@ -7889,7 +8459,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_UnityEngi
 		return;
 	}
 }
-// Method Definition Index: 102175
+// Method Definition Index: 101935
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_UnityEngine_EventSystems_IPointerExitHandler_OnPointerExit_m2C501951F7A24E9D2C73CD1ED940E3816BFD943A (BooleanToggleVisualsController_t8DA583A8B9BE4C4A10D8386FC016EBC57FCE884A* __this, PointerEventData_t9670F3C7D823CCB738A1604C72A1EB90292396FB* ___0_eventData, const RuntimeMethod* method) 
 {
 	{
@@ -7899,7 +8469,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_UnityEngi
 		return;
 	}
 }
-// Method Definition Index: 102176
+// Method Definition Index: 101936
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_ToggleValueChanged_m02974DD38BDC57F1A93AEBD0BEA546C906782E83 (BooleanToggleVisualsController_t8DA583A8B9BE4C4A10D8386FC016EBC57FCE884A* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -7954,7 +8524,7 @@ IL_0039:
 		return;
 	}
 }
-// Method Definition Index: 102177
+// Method Definition Index: 101937
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_PerformEntranceActions_mA002E990ECDF993D9A7C67088996CD17E699AC5C (BooleanToggleVisualsController_t8DA583A8B9BE4C4A10D8386FC016EBC57FCE884A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8000,7 +8570,7 @@ IL_003a:
 		return;
 	}
 }
-// Method Definition Index: 102178
+// Method Definition Index: 101938
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController_PerformExitActions_m4CB4430EE5B438051BAA5E696DE3798944711E64 (BooleanToggleVisualsController_t8DA583A8B9BE4C4A10D8386FC016EBC57FCE884A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8051,7 +8621,7 @@ IL_0043:
 		return;
 	}
 }
-// Method Definition Index: 102179
+// Method Definition Index: 101939
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController__ctor_mCBD96DB89405625789DA81BE26FF3B477D84F48D (BooleanToggleVisualsController_t8DA583A8B9BE4C4A10D8386FC016EBC57FCE884A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8069,7 +8639,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BooleanToggleVisualsController__ctor_mCB
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102180
+// Method Definition Index: 101940
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Callout_Start_mEACC5C959F88571725CE1C349CA1811DC6A49506 (Callout_t77190B04DFF0BAEAB37B7015FEA730514DE0E372* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8159,7 +8729,7 @@ IL_0063:
 		return;
 	}
 }
-// Method Definition Index: 102181
+// Method Definition Index: 101941
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Callout_GazeHoverStart_m806285B32FFCF1D60C8DA940734172E5DFA8A52E (Callout_t77190B04DFF0BAEAB37B7015FEA730514DE0E372* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8206,7 +8776,7 @@ IL_002f:
 		return;
 	}
 }
-// Method Definition Index: 102182
+// Method Definition Index: 101942
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Callout_GazeHoverEnd_m1B4595520FD77491994CA43F90CA8CCC68B70C22 (Callout_t77190B04DFF0BAEAB37B7015FEA730514DE0E372* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8223,7 +8793,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Callout_GazeHoverEnd_m1B4595520FD7749199
 		return;
 	}
 }
-// Method Definition Index: 102183
+// Method Definition Index: 101943
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Callout_StartDelay_m56926DFE72E7D2EBC7966BDD8D3A67D7A7F65C99 (Callout_t77190B04DFF0BAEAB37B7015FEA730514DE0E372* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8243,7 +8813,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Callout_StartDelay_m56926DFE72
 		return L_1;
 	}
 }
-// Method Definition Index: 102184
+// Method Definition Index: 101944
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Callout_EndDelay_mABA3318D1B103503DCA7BFD5F597921752D73043 (Callout_t77190B04DFF0BAEAB37B7015FEA730514DE0E372* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8263,7 +8833,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Callout_EndDelay_mABA3318D1B10
 		return L_1;
 	}
 }
-// Method Definition Index: 102185
+// Method Definition Index: 101945
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Callout_TurnOnStuff_mCC2C90C0A53E412D584C4CD314B0B2D0D6783E8E (Callout_t77190B04DFF0BAEAB37B7015FEA730514DE0E372* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8318,7 +8888,7 @@ IL_0039:
 		return;
 	}
 }
-// Method Definition Index: 102186
+// Method Definition Index: 101946
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Callout_TurnOffStuff_mD650E996EB60008ADE3DF7E3269EC13E7C141B87 (Callout_t77190B04DFF0BAEAB37B7015FEA730514DE0E372* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8373,7 +8943,7 @@ IL_0039:
 		return;
 	}
 }
-// Method Definition Index: 102187
+// Method Definition Index: 101947
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Callout__ctor_mD90AABA0CFEE2717468AB731068AACD0893CB23A (Callout_t77190B04DFF0BAEAB37B7015FEA730514DE0E372* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8395,7 +8965,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Callout__ctor_mD90AABA0CFEE2717468AB7310
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102188
+// Method Definition Index: 101948
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CEndDelayU3Ed__12__ctor_mD078C8801FF908B299E4A666EC42A3D93F45A77E (U3CEndDelayU3Ed__12_t92A53E7D999E45108A7FDF7BCDB9359191100FE3* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8406,7 +8976,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CEndDelayU3Ed__12__ctor_mD078C8801FF90
 		return;
 	}
 }
-// Method Definition Index: 102189
+// Method Definition Index: 101949
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CEndDelayU3Ed__12_System_IDisposable_Dispose_m7D19408B474CA8FCC0F745F3DC4ACF5C942F27B4 (U3CEndDelayU3Ed__12_t92A53E7D999E45108A7FDF7BCDB9359191100FE3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8414,7 +8984,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CEndDelayU3Ed__12_System_IDisposable_D
 		return;
 	}
 }
-// Method Definition Index: 102190
+// Method Definition Index: 101950
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CEndDelayU3Ed__12_MoveNext_mFF9C489050214B1DBB8CB5EFF9CEAAF86B0D899F (U3CEndDelayU3Ed__12_t92A53E7D999E45108A7FDF7BCDB9359191100FE3* __this, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -8476,7 +9046,7 @@ IL_003c:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 102191
+// Method Definition Index: 101951
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CEndDelayU3Ed__12_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m5CD36CF2E2F230FF37D8D4F05642A93EFD27E4F9 (U3CEndDelayU3Ed__12_t92A53E7D999E45108A7FDF7BCDB9359191100FE3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8485,7 +9055,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CEndDelayU3Ed__12_System_Col
 		return L_0;
 	}
 }
-// Method Definition Index: 102192
+// Method Definition Index: 101952
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CEndDelayU3Ed__12_System_Collections_IEnumerator_Reset_mEE8DB6E6C9FE8F483A6C4D244AD85C52BA1A50F4 (U3CEndDelayU3Ed__12_t92A53E7D999E45108A7FDF7BCDB9359191100FE3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8495,7 +9065,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CEndDelayU3Ed__12_System_Collections_I
 		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CEndDelayU3Ed__12_System_Collections_IEnumerator_Reset_mEE8DB6E6C9FE8F483A6C4D244AD85C52BA1A50F4_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 102193
+// Method Definition Index: 101953
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CEndDelayU3Ed__12_System_Collections_IEnumerator_get_Current_mF80E92E65605EBFEF357DEC4961274489EA55BC2 (U3CEndDelayU3Ed__12_t92A53E7D999E45108A7FDF7BCDB9359191100FE3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8512,7 +9082,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CEndDelayU3Ed__12_System_Col
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102194
+// Method Definition Index: 101954
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStartDelayU3Ed__11__ctor_m9EFC9FB0EDA9852D6DE6575A508A115948C6896A (U3CStartDelayU3Ed__11_t30E319CCBE7D23E7026D92241D11DD660006B052* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8523,7 +9093,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStartDelayU3Ed__11__ctor_m9EFC9FB0EDA
 		return;
 	}
 }
-// Method Definition Index: 102195
+// Method Definition Index: 101955
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStartDelayU3Ed__11_System_IDisposable_Dispose_m64635132AAF1362E3FFA82C0493D8CFB820F97FC (U3CStartDelayU3Ed__11_t30E319CCBE7D23E7026D92241D11DD660006B052* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8531,7 +9101,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStartDelayU3Ed__11_System_IDisposable
 		return;
 	}
 }
-// Method Definition Index: 102196
+// Method Definition Index: 101956
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CStartDelayU3Ed__11_MoveNext_m99FA1F366B11C3280E1AE3C6A440B672E98DED41 (U3CStartDelayU3Ed__11_t30E319CCBE7D23E7026D92241D11DD660006B052* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8604,7 +9174,7 @@ IL_004d:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 102197
+// Method Definition Index: 101957
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CStartDelayU3Ed__11_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m93CE65392C4F9B7608FB35A2AE61646F420F3B9E (U3CStartDelayU3Ed__11_t30E319CCBE7D23E7026D92241D11DD660006B052* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8613,7 +9183,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CStartDelayU3Ed__11_System_C
 		return L_0;
 	}
 }
-// Method Definition Index: 102198
+// Method Definition Index: 101958
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStartDelayU3Ed__11_System_Collections_IEnumerator_Reset_mBBF8CBD341002CA190DE75AC4864E0CC1D55D2BD (U3CStartDelayU3Ed__11_t30E319CCBE7D23E7026D92241D11DD660006B052* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8623,7 +9193,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStartDelayU3Ed__11_System_Collections
 		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CStartDelayU3Ed__11_System_Collections_IEnumerator_Reset_mBBF8CBD341002CA190DE75AC4864E0CC1D55D2BD_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 102199
+// Method Definition Index: 101959
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CStartDelayU3Ed__11_System_Collections_IEnumerator_get_Current_m466363DC32A4D8F60A9DBF8F7CFA28D8424413DD (U3CStartDelayU3Ed__11_t30E319CCBE7D23E7026D92241D11DD660006B052* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8640,7 +9210,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CStartDelayU3Ed__11_System_C
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102200
+// Method Definition Index: 101960
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CalloutGazeController_Update_mB11AABDF1173BEE3047CEB9194586D56CA8E99C4 (CalloutGazeController_t968951EF07E856BE01FEC52D878133D40F195204* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8758,7 +9328,7 @@ IL_0086:
 		return;
 	}
 }
-// Method Definition Index: 102201
+// Method Definition Index: 101961
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CalloutGazeController_CheckLargeMovement_mE465FEC854E914F2D5EF069CA237451B98830A88 (CalloutGazeController_t968951EF07E856BE01FEC52D878133D40F195204* __this, const RuntimeMethod* method) 
 {
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
@@ -8806,7 +9376,7 @@ IL_0036:
 		return;
 	}
 }
-// Method Definition Index: 102202
+// Method Definition Index: 101962
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CalloutGazeController_FacingEntered_mCC9A11BC641C62813B0582E1F58ACDED4B10BDCA (CalloutGazeController_t968951EF07E856BE01FEC52D878133D40F195204* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8820,7 +9390,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CalloutGazeController_FacingEntered_mCC9
 		return;
 	}
 }
-// Method Definition Index: 102203
+// Method Definition Index: 101963
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CalloutGazeController_FacingExited_m82323C19A9ED171306AB17D55428C566A2ED163F (CalloutGazeController_t968951EF07E856BE01FEC52D878133D40F195204* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8834,7 +9404,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CalloutGazeController_FacingExited_m8232
 		return;
 	}
 }
-// Method Definition Index: 102204
+// Method Definition Index: 101964
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CalloutGazeController__ctor_mDE9F4B268037A129AD50A54EF3ED8B54B7BAD987 (CalloutGazeController_t968951EF07E856BE01FEC52D878133D40F195204* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8856,7 +9426,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CalloutGazeController__ctor_mDE9F4B26803
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102205
+// Method Definition Index: 101965
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DestroyObject_Start_m319E20DD8EF231C1C9007675B0331C16AA9DE307 (DestroyObject_t90C0CFF019F8BFBA5C4641516631F66056F44012* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8876,7 +9446,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DestroyObject_Start_m319E20DD8EF231C1C90
 		return;
 	}
 }
-// Method Definition Index: 102206
+// Method Definition Index: 101966
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DestroyObject__ctor_m43F2B77F939725CE59E06A3A4F46C846B75F1B34 (DestroyObject_t90C0CFF019F8BFBA5C4641516631F66056F44012* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8894,7 +9464,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DestroyObject__ctor_m43F2B77F939725CE59E
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102207
+// Method Definition Index: 101967
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void LaunchProjectile_Fire_m292E31523C801DE813423E8ABCDC42DA6C79D465 (LaunchProjectile_t61F2C2CE3B019230747AB6448CD41927505B8901* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8941,7 +9511,7 @@ IL_0032:
 		return;
 	}
 }
-// Method Definition Index: 102208
+// Method Definition Index: 101968
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void LaunchProjectile_ApplyForce_m1C2732C0FD57EFF9F164EB50E9D7FAFD0A84CCDE (LaunchProjectile_t61F2C2CE3B019230747AB6448CD41927505B8901* __this, Rigidbody_t268697F5A994213ED97393309870968BC1C7393C* ___0_rigidBody, const RuntimeMethod* method) 
 {
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
@@ -8965,7 +9535,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void LaunchProjectile_ApplyForce_m1C2732C0FD5
 		return;
 	}
 }
-// Method Definition Index: 102209
+// Method Definition Index: 101969
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void LaunchProjectile__ctor_m2F4D6406FD19F17F33912BD35649D8FDA533A140 (LaunchProjectile_t61F2C2CE3B019230747AB6448CD41927505B8901* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8983,7 +9553,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void LaunchProjectile__ctor_m2F4D6406FD19F17F
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102210
+// Method Definition Index: 101970
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RayAttachModifier_OnEnable_mD63B36A98A58F87736FEDBDF25C9CB2DB80E3425 (RayAttachModifier_t88195CC1798BFAFE12D5D5944A8B2495041E6818* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9042,7 +9612,7 @@ IL_0036:
 		return;
 	}
 }
-// Method Definition Index: 102211
+// Method Definition Index: 101971
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RayAttachModifier_OnDisable_mAE7D174DB48C45BA789C8AD5329780243E872160 (RayAttachModifier_t88195CC1798BFAFE12D5D5944A8B2495041E6818* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9084,7 +9654,7 @@ IL_002f:
 		return;
 	}
 }
-// Method Definition Index: 102212
+// Method Definition Index: 101972
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RayAttachModifier_OnSelectEntered_m7B0E3E9CD23AE82AB5769EF0CA6092575BE0C1C8 (RayAttachModifier_t88195CC1798BFAFE12D5D5944A8B2495041E6818* __this, SelectEnterEventArgs_t9220B1E6A9BB5A847C0476949ACE0182430BB938* ___0_args, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9141,7 +9711,7 @@ IL_000e:
 		return;
 	}
 }
-// Method Definition Index: 102213
+// Method Definition Index: 101973
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RayAttachModifier__ctor_m23AE7B33182CCD3EA8B9F73C62F52B8699A1F549 (RayAttachModifier_t88195CC1798BFAFE12D5D5944A8B2495041E6818* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9158,7 +9728,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RayAttachModifier__ctor_m23AE7B33182CCD3
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102214
+// Method Definition Index: 101974
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Rotator_Update_mF48BD3CCD47A54DFD9CF9C5F1C7B26D771DACBE7 (Rotator_t318F5CF1D4A0B8C00B5DD6C8891F1E0A99B03F12* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9176,7 +9746,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Rotator_Update_mF48BD3CCD47A54DFD9CF9C5F
 		return;
 	}
 }
-// Method Definition Index: 102215
+// Method Definition Index: 101975
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Rotator__ctor_m58BAB97B03C481BAC6A9E3BF6B22BE086F089FBE (Rotator_t318F5CF1D4A0B8C00B5DD6C8891F1E0A99B03F12* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9193,7 +9763,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Rotator__ctor_m58BAB97B03C481BAC6A9E3BF6
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102216
+// Method Definition Index: 101976
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StepManager_Next_m80CD5377159A0740D6C7D99B2B9A61B353E31321 (StepManager_tF1C63CF67B7BA5D9E721661827AA0CBD14FF022D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9246,7 +9816,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StepManager_Next_m80CD5377159A0740D6C7D9
 		return;
 	}
 }
-// Method Definition Index: 102217
+// Method Definition Index: 101977
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StepManager__ctor_mB905C6F3AE65BF3B257BCDFE7E5DA556D8D8C51D (StepManager_tF1C63CF67B7BA5D9E721661827AA0CBD14FF022D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9274,7 +9844,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StepManager__ctor_mB905C6F3AE65BF3B257BC
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102218
+// Method Definition Index: 101978
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Step__ctor_m715C2D665F72FFD672D9CF5C5F76AF61ABE4BB7B (Step_t2758B5C1956131A187D151FF43843F47B959E8FB* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9291,7 +9861,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Step__ctor_m715C2D665F72FFD672D9CF5C5F76
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102219
+// Method Definition Index: 101979
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoPlayerRenderTexture_Start_mA18A541984B6BC0A3CC7B0158A6E2A2799D3E7B2 (VideoPlayerRenderTexture_t2654D5CEBB487845DE50F264CE18F1660702A011* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9344,7 +9914,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoPlayerRenderTexture_Start_mA18A5419
 		return;
 	}
 }
-// Method Definition Index: 102220
+// Method Definition Index: 101980
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoPlayerRenderTexture__ctor_mE10538BEF009F9ADC7524E4FA398221774EAEDE8 (VideoPlayerRenderTexture_t2654D5CEBB487845DE50F264CE18F1660702A011* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9364,7 +9934,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoPlayerRenderTexture__ctor_mE10538BE
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102221
+// Method Definition Index: 101981
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_Start_m26AAAEE24E5DB60A354CFEC9F7B11AE53D55B8F4 (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9435,7 +10005,7 @@ IL_0058:
 		return;
 	}
 }
-// Method Definition Index: 102222
+// Method Definition Index: 101982
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_OnEnable_m0B7FDEF8B490C272A5BCAD8AD7B0A98A04C0EB3A (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9510,7 +10080,7 @@ IL_0078:
 		return;
 	}
 }
-// Method Definition Index: 102223
+// Method Definition Index: 101983
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_Update_mA35590D7B4C08A8904A709744D4FF5BD53A62CDB (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -9598,7 +10168,7 @@ IL_0078:
 		return;
 	}
 }
-// Method Definition Index: 102224
+// Method Definition Index: 101984
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_OnPointerDown_m07B4125E9C01E293BC30A9051EDE5A36014DBE40 (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9612,7 +10182,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_OnPointerDown_m07B
 		return;
 	}
 }
-// Method Definition Index: 102225
+// Method Definition Index: 101985
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_OnRelease_m7720346236454DC89AE2EEEC8D0EE4F66B16BBEC (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9626,7 +10196,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_OnRelease_m7720346
 		return;
 	}
 }
-// Method Definition Index: 102226
+// Method Definition Index: 101986
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_OnSliderValueChange_m796F5BF876926B9569F0BFE285A15CB981EA8933 (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, float ___0_sliderValue, const RuntimeMethod* method) 
 {
 	{
@@ -9636,7 +10206,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_OnSliderValueChang
 		return;
 	}
 }
-// Method Definition Index: 102227
+// Method Definition Index: 101987
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* VideoTimeScrubControl_HideSliderAfterSeconds_mDD8E7A826BA48D3CB7014C57AE5C797231DA3505 (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, float ___0_duration, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9660,7 +10230,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* VideoTimeScrubControl_HideSlid
 		return L_2;
 	}
 }
-// Method Definition Index: 102228
+// Method Definition Index: 101988
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_OnDrag_m07B7D451CA131C021F6E8734BCEB39A632DF24A9 (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9672,7 +10242,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_OnDrag_m07B7D451CA
 		return;
 	}
 }
-// Method Definition Index: 102229
+// Method Definition Index: 101989
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_VideoJump_mA86B391EB54BABEFC2A54422A98F522E548C8E2E (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -9704,7 +10274,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_VideoJump_mA86B391
 		return;
 	}
 }
-// Method Definition Index: 102230
+// Method Definition Index: 101990
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_PlayOrPauseVideo_mA8EAB86A611B552126CF24FC1F94E5A490AB240E (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9729,7 +10299,7 @@ IL_000f:
 		return;
 	}
 }
-// Method Definition Index: 102231
+// Method Definition Index: 101991
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_UpdateVideoTimeText_m7237C62CBC55275085C1E32554328E678ACB9783 (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9832,7 +10402,7 @@ IL_009e:
 		return;
 	}
 }
-// Method Definition Index: 102232
+// Method Definition Index: 101992
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_VideoStop_m56221AB51C970FB3C67B496ACFB37A4D3F44653F (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9855,7 +10425,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_VideoStop_m56221AB
 		return;
 	}
 }
-// Method Definition Index: 102233
+// Method Definition Index: 101993
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_VideoPlay_m60AC85DF6683EEEAE428A63BF32916F18724E4FE (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9878,7 +10448,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl_VideoPlay_m60AC85D
 		return;
 	}
 }
-// Method Definition Index: 102234
+// Method Definition Index: 101994
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl__ctor_m7520C96E9772C11A494640D97F0E8E1D2836AE0C (VideoTimeScrubControl_t6F17697491BA740A1DFB7EB5A7D879C56AB6D014* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9895,7 +10465,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoTimeScrubControl__ctor_m7520C96E977
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102235
+// Method Definition Index: 101995
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CHideSliderAfterSecondsU3Ed__18__ctor_mA8F79162A4072B6698A78710A23030E4741EE4D9 (U3CHideSliderAfterSecondsU3Ed__18_t1F61E8A886E4021E0F4D6B5A76F797BF234188C3* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9906,7 +10476,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CHideSliderAfterSecondsU3Ed__18__ctor_
 		return;
 	}
 }
-// Method Definition Index: 102236
+// Method Definition Index: 101996
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CHideSliderAfterSecondsU3Ed__18_System_IDisposable_Dispose_m909F2722DCB1DB63B48E793D9C3755AB6DA3E1E0 (U3CHideSliderAfterSecondsU3Ed__18_t1F61E8A886E4021E0F4D6B5A76F797BF234188C3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9914,7 +10484,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CHideSliderAfterSecondsU3Ed__18_System
 		return;
 	}
 }
-// Method Definition Index: 102237
+// Method Definition Index: 101997
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CHideSliderAfterSecondsU3Ed__18_MoveNext_m3A959896D7AF18D4E8B82A65CF210405F981D72B (U3CHideSliderAfterSecondsU3Ed__18_t1F61E8A886E4021E0F4D6B5A76F797BF234188C3* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9976,7 +10546,7 @@ IL_0038:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 102238
+// Method Definition Index: 101998
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CHideSliderAfterSecondsU3Ed__18_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m34F2B241AEAE18DD279F1562FA579C31569561A2 (U3CHideSliderAfterSecondsU3Ed__18_t1F61E8A886E4021E0F4D6B5A76F797BF234188C3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9985,7 +10555,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CHideSliderAfterSecondsU3Ed_
 		return L_0;
 	}
 }
-// Method Definition Index: 102239
+// Method Definition Index: 101999
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CHideSliderAfterSecondsU3Ed__18_System_Collections_IEnumerator_Reset_m794091AF7D9CBEB40E940C1AD4F32258A79AFA81 (U3CHideSliderAfterSecondsU3Ed__18_t1F61E8A886E4021E0F4D6B5A76F797BF234188C3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9995,7 +10565,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CHideSliderAfterSecondsU3Ed__18_System
 		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CHideSliderAfterSecondsU3Ed__18_System_Collections_IEnumerator_Reset_m794091AF7D9CBEB40E940C1AD4F32258A79AFA81_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 102240
+// Method Definition Index: 102000
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CHideSliderAfterSecondsU3Ed__18_System_Collections_IEnumerator_get_Current_mE0632BC0CC94424530D2C24D927DCA91CCBA1D01 (U3CHideSliderAfterSecondsU3Ed__18_t1F61E8A886E4021E0F4D6B5A76F797BF234188C3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -10012,7 +10582,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CHideSliderAfterSecondsU3Ed_
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102241
+// Method Definition Index: 102001
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* XRKnob_get_handle_m4DB0EC421586FDB8B43F4FA3EEA314C053CD277F (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10021,7 +10591,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99
 		return L_0;
 	}
 }
-// Method Definition Index: 102242
+// Method Definition Index: 102002
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_handle_mDA0942E23FF15E9516C73248B2C22C4241A5F7E7 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -10032,7 +10602,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_handle_mDA0942E23FF15E9516C73
 		return;
 	}
 }
-// Method Definition Index: 102243
+// Method Definition Index: 102003
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_get_value_m871691F09960422664943508075B68C7D2E077A3 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10041,7 +10611,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_get_value_m871691F09960422664943
 		return L_0;
 	}
 }
-// Method Definition Index: 102244
+// Method Definition Index: 102004
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_value_m610CAAE2DE540421089B22854755DE775044175C (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -10056,7 +10626,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_value_m610CAAE2DE540421089B22
 		return;
 	}
 }
-// Method Definition Index: 102245
+// Method Definition Index: 102005
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRKnob_get_clampedMotion_m5DB2746BEC0C0700653EC5DFAF2B6AC00DDF3A26 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10065,7 +10635,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRKnob_get_clampedMotion_m5DB2746BEC0C07
 		return L_0;
 	}
 }
-// Method Definition Index: 102246
+// Method Definition Index: 102006
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_clampedMotion_mBD89B3E17F20DE8E423C50CBA3E18A665C95B610 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -10075,7 +10645,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_clampedMotion_mBD89B3E17F20DE
 		return;
 	}
 }
-// Method Definition Index: 102247
+// Method Definition Index: 102007
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_get_maxAngle_mFAA33C0D80821A3AEB5EB18E711ED869ADF5DF30 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10084,7 +10654,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_get_maxAngle_mFAA33C0D80821A3AEB
 		return L_0;
 	}
 }
-// Method Definition Index: 102248
+// Method Definition Index: 102008
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_maxAngle_m037A70365FABB33CB8EB8BF93DE5CC1D073277C6 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -10094,7 +10664,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_maxAngle_m037A70365FABB33CB8E
 		return;
 	}
 }
-// Method Definition Index: 102249
+// Method Definition Index: 102009
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_get_minAngle_m4F3F92B9D8AE466F8EBFD0BEB5C4ABF4669CA740 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10103,7 +10673,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_get_minAngle_m4F3F92B9D8AE466F8E
 		return L_0;
 	}
 }
-// Method Definition Index: 102250
+// Method Definition Index: 102010
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_minAngle_m5CFB32E5E454C4CE475006E2F8A359C7C3B3BB41 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -10113,7 +10683,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_minAngle_m5CFB32E5E454C4CE475
 		return;
 	}
 }
-// Method Definition Index: 102251
+// Method Definition Index: 102011
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_get_positionTrackedRadius_m26AADB4C4BD1A6BB89F977F8D21F2539EE68300F (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10122,7 +10692,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_get_positionTrackedRadius_m26AAD
 		return L_0;
 	}
 }
-// Method Definition Index: 102252
+// Method Definition Index: 102012
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_positionTrackedRadius_mF2763612C44379CE5E4026063FE0E91F468FFCA4 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -10132,7 +10702,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_set_positionTrackedRadius_mF27636
 		return;
 	}
 }
-// Method Definition Index: 102253
+// Method Definition Index: 102013
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueChangeEvent_tDC3EC514DD9CBF92A2A1BCB2F7323B43F276C790* XRKnob_get_onValueChange_m9F7D297F4577EC0119DB51EDB26ADC0F0818F097 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10141,7 +10711,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueChangeEvent_tDC3EC514DD9CBF92A2A1BCB2F73
 		return L_0;
 	}
 }
-// Method Definition Index: 102254
+// Method Definition Index: 102014
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_Start_m4A0C36DA7DAC0EB2B73FE2CFC6F61E67A144378C (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10156,7 +10726,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_Start_m4A0C36DA7DAC0EB2B73FE2CFC6
 		return;
 	}
 }
-// Method Definition Index: 102255
+// Method Definition Index: 102015
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_OnEnable_m4B97A09EBF9EF3113C59765E6F4BE0C585BEDE2A (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10191,7 +10761,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_OnEnable_m4B97A09EBF9EF3113C59765
 		return;
 	}
 }
-// Method Definition Index: 102256
+// Method Definition Index: 102016
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_OnDisable_m56FA39BFC512D958C3BCE40DBB77DD1F44C4B20C (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10226,7 +10796,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_OnDisable_m56FA39BFC512D958C3BCE4
 		return;
 	}
 }
-// Method Definition Index: 102257
+// Method Definition Index: 102017
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_StartGrab_m244CA4EE7849A5A9CA06CB9F1B9D8371430322C5 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, SelectEnterEventArgs_t9220B1E6A9BB5A847C0476949ACE0182430BB938* ___0_args, const RuntimeMethod* method) 
 {
 	{
@@ -10254,7 +10824,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_StartGrab_m244CA4EE7849A5A9CA06CB
 		return;
 	}
 }
-// Method Definition Index: 102258
+// Method Definition Index: 102018
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_EndGrab_m14B48AEB8BE11EBF9104AB7F45701FD365ADA9CB (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, SelectExitEventArgs_t56125CE0360D37AC0B50EB6066B5AB5957EF559A* ___0_args, const RuntimeMethod* method) 
 {
 	{
@@ -10265,7 +10835,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_EndGrab_m14B48AEB8BE11EBF9104AB7F
 		return;
 	}
 }
-// Method Definition Index: 102259
+// Method Definition Index: 102019
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_ProcessInteractable_mC26ED35447DA6BE9C1DB98B6525C573927F76BE4 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, int32_t ___0_updatePhase, const RuntimeMethod* method) 
 {
 	{
@@ -10299,7 +10869,7 @@ IL_001a:
 		return;
 	}
 }
-// Method Definition Index: 102260
+// Method Definition Index: 102020
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* XRKnob_GetAttachTransform_m8739B8D7ABFCD8DA105C8ACABFB1992F289FED37 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, RuntimeObject* ___0_interactor, const RuntimeMethod* method) 
 {
 	{
@@ -10308,7 +10878,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99
 		return L_0;
 	}
 }
-// Method Definition Index: 102261
+// Method Definition Index: 102021
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_UpdateRotation_m8275F0B105A0212A38A82EB5DEB82CC84B1DF988 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, bool ___0_freshCheck, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10631,7 +11201,7 @@ IL_01e6:
 		return;
 	}
 }
-// Method Definition Index: 102262
+// Method Definition Index: 102022
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_SetKnobRotation_mE5C60A01E5C905B92F65C40359DC9ADF9631323D (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, float ___0_angle, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10690,7 +11260,7 @@ IL_005a:
 		return;
 	}
 }
-// Method Definition Index: 102263
+// Method Definition Index: 102023
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_SetValue_m53E00D21FDA4D8474898BF7896E63552EE3EEDEF (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, float ___0_newValue, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10766,7 +11336,7 @@ IL_005b:
 		return;
 	}
 }
-// Method Definition Index: 102264
+// Method Definition Index: 102024
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_ValueToRotation_m6065E89A6B78C19020D82B3DEBC0A7A1326AABEB (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10796,7 +11366,7 @@ IL_0020:
 		return L_8;
 	}
 }
-// Method Definition Index: 102265
+// Method Definition Index: 102025
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_UpdateBaseKnobRotation_m208E73D86BC72E32BB48010B0C4D2F0E60AFBC5D (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10811,7 +11381,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_UpdateBaseKnobRotation_m208E73D86
 		return;
 	}
 }
-// Method Definition Index: 102266
+// Method Definition Index: 102026
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRKnob_ShortestAngleDistance_m6AB1DF4D33A4508734C12C44510F31CB7B8D3D6A (float ___0_start, float ___1_end, float ___2_max, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10862,7 +11432,7 @@ IL_0023:
 		return ((float)il2cpp_codegen_multiply(L_11, L_12));
 	}
 }
-// Method Definition Index: 102267
+// Method Definition Index: 102027
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_OnDrawGizmosSelected_mEAB89BA48F79DE369C5C8E9311E39529D0FD87DE (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11022,7 +11592,7 @@ IL_00e8:
 		return;
 	}
 }
-// Method Definition Index: 102268
+// Method Definition Index: 102028
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob_OnValidate_m9C606602BA8E46564CBDBF6FC7BBD8365915CC73 (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11067,7 +11637,7 @@ IL_0033:
 		return;
 	}
 }
-// Method Definition Index: 102269
+// Method Definition Index: 102029
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob__ctor_m3D14A80FBFE19153DE3149ADC3C042B38FC19D3D (XRKnob_t9F8C8CDD1A1F06D3AC23491C8C18C3C5E417F084* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11108,7 +11678,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRKnob__ctor_m3D14A80FBFE19153DE3149ADC3
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102270
+// Method Definition Index: 102030
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float TrackedRotation_get_totalOffset_mC129829FFE6CDD96C8885030BDAEF40D569F06C8 (TrackedRotation_tD8471EB48358A40B287C82447C84D3145E2646D6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11127,7 +11697,7 @@ IL2CPP_EXTERN_C  float TrackedRotation_get_totalOffset_mC129829FFE6CDD96C8885030
 	_returnValue = TrackedRotation_get_totalOffset_mC129829FFE6CDD96C8885030BDAEF40D569F06C8(_thisAdjusted, method);
 	return _returnValue;
 }
-// Method Definition Index: 102271
+// Method Definition Index: 102031
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TrackedRotation_Reset_m54545DE2D01827833956AEC4324C136A0CB72425 (TrackedRotation_tD8471EB48358A40B287C82447C84D3145E2646D6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11148,7 +11718,7 @@ IL2CPP_EXTERN_C  void TrackedRotation_Reset_m54545DE2D01827833956AEC4324C136A0CB
 	_thisAdjusted = reinterpret_cast<TrackedRotation_tD8471EB48358A40B287C82447C84D3145E2646D6*>(__this + _offset);
 	TrackedRotation_Reset_m54545DE2D01827833956AEC4324C136A0CB72425(_thisAdjusted, method);
 }
-// Method Definition Index: 102272
+// Method Definition Index: 102032
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TrackedRotation_SetBaseFromVector_m0CAD68507FD5C7AA3C7CAE09720645F033F1D26E (TrackedRotation_tD8471EB48358A40B287C82447C84D3145E2646D6* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_direction, const RuntimeMethod* method) 
 {
 	{
@@ -11177,7 +11747,7 @@ IL2CPP_EXTERN_C  void TrackedRotation_SetBaseFromVector_m0CAD68507FD5C7AA3C7CAE0
 	_thisAdjusted = reinterpret_cast<TrackedRotation_tD8471EB48358A40B287C82447C84D3145E2646D6*>(__this + _offset);
 	TrackedRotation_SetBaseFromVector_m0CAD68507FD5C7AA3C7CAE09720645F033F1D26E(_thisAdjusted, ___0_direction, method);
 }
-// Method Definition Index: 102273
+// Method Definition Index: 102033
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TrackedRotation_SetTargetFromVector_m42F1586C38A41E0FB628220D326B1572BB8F80D7 (TrackedRotation_tD8471EB48358A40B287C82447C84D3145E2646D6* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_direction, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -11238,7 +11808,7 @@ IL2CPP_EXTERN_C  void TrackedRotation_SetTargetFromVector_m42F1586C38A41E0FB6282
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102274
+// Method Definition Index: 102034
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ValueChangeEvent__ctor_mCCCA33ED18E2321FE5A48CD3F9C26F8F495EBFF9 (ValueChangeEvent_tDC3EC514DD9CBF92A2A1BCB2F7323B43F276C790* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11261,7 +11831,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ValueChangeEvent__ctor_mCCCA33ED18E2321F
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 102275
+// Method Definition Index: 102035
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* XRPokeFollowAffordanceFill_get_pokeFollowTransform_mA18683B54491DD130C9E93333A30C7F43C2BA0AA (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11270,7 +11840,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99
 		return L_0;
 	}
 }
-// Method Definition Index: 102276
+// Method Definition Index: 102036
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_pokeFollowTransform_m33F04BF935477A78330C4F6121ABAAF3A206B858 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -11281,7 +11851,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_pokeFollo
 		return;
 	}
 }
-// Method Definition Index: 102277
+// Method Definition Index: 102037
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRPokeFollowAffordanceFill_get_smoothingSpeed_m98E23346A7AAFA6C5D68D8E725027C87FAFA52A2 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11290,7 +11860,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRPokeFollowAffordanceFill_get_smoothin
 		return L_0;
 	}
 }
-// Method Definition Index: 102278
+// Method Definition Index: 102038
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_smoothingSpeed_m312BD715366B958A111321464AFCADB6B373EDD9 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -11300,7 +11870,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_smoothing
 		return;
 	}
 }
-// Method Definition Index: 102279
+// Method Definition Index: 102039
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRPokeFollowAffordanceFill_get_returnToInitialPosition_m87F7F5F90CA304C638B88C06B65D86CA35F65241 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11309,7 +11879,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRPokeFollowAffordanceFill_get_returnToI
 		return L_0;
 	}
 }
-// Method Definition Index: 102280
+// Method Definition Index: 102040
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_returnToInitialPosition_m868A0561ED6C3FAD501AE2AA7C3997320856CEEE (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -11319,7 +11889,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_returnToI
 		return;
 	}
 }
-// Method Definition Index: 102281
+// Method Definition Index: 102041
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRPokeFollowAffordanceFill_get_applyIfChildIsTarget_m4A0A527EECAD7D6E2A65996DD999E3CE959D71A3 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11328,7 +11898,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRPokeFollowAffordanceFill_get_applyIfCh
 		return L_0;
 	}
 }
-// Method Definition Index: 102282
+// Method Definition Index: 102042
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_applyIfChildIsTarget_mC8B47504169FB4FACD6531E0036E22FD94364409 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -11338,7 +11908,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_applyIfCh
 		return;
 	}
 }
-// Method Definition Index: 102283
+// Method Definition Index: 102043
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRPokeFollowAffordanceFill_get_clampToMinDistance_m6B7AFB7126681D68F43CFC2FCF4FEB2419EAA6CA (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11347,7 +11917,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRPokeFollowAffordanceFill_get_clampToMi
 		return L_0;
 	}
 }
-// Method Definition Index: 102284
+// Method Definition Index: 102044
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_clampToMinDistance_mFA7AFAF7CCE6EEE21F7D9539C9C2E27B37695BA1 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -11357,7 +11927,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_clampToMi
 		return;
 	}
 }
-// Method Definition Index: 102285
+// Method Definition Index: 102045
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRPokeFollowAffordanceFill_get_minDistance_m0CAD10513BA6CB74DE17DDEF0BD66D9BA58060F9 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11366,7 +11936,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRPokeFollowAffordanceFill_get_minDista
 		return L_0;
 	}
 }
-// Method Definition Index: 102286
+// Method Definition Index: 102046
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_minDistance_m881360B97C6C6F32E06AA1F204B89D466C956EB4 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -11376,7 +11946,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_minDistan
 		return;
 	}
 }
-// Method Definition Index: 102287
+// Method Definition Index: 102047
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRPokeFollowAffordanceFill_get_clampToMaxDistance_mD4E7631383744FA3DFD2321BDE4C59550B41095E (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11385,7 +11955,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool XRPokeFollowAffordanceFill_get_clampToMa
 		return L_0;
 	}
 }
-// Method Definition Index: 102288
+// Method Definition Index: 102048
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_clampToMaxDistance_m442E7DEE73F4418015D25EDEFB42257C6796C93E (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -11395,7 +11965,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_clampToMa
 		return;
 	}
 }
-// Method Definition Index: 102289
+// Method Definition Index: 102049
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRPokeFollowAffordanceFill_get_maxDistance_m17ECF6517008678651ADD0BC321AF0E3884C343C (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11404,7 +11974,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float XRPokeFollowAffordanceFill_get_maxDista
 		return L_0;
 	}
 }
-// Method Definition Index: 102290
+// Method Definition Index: 102050
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_maxDistance_m25BFEEAAA9E1A0AD1B5CB4184E3F1BE821E6AB8E (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -11414,7 +11984,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_set_maxDistan
 		return;
 	}
 }
-// Method Definition Index: 102291
+// Method Definition Index: 102051
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_Awake_m294E6AD9AFB8A1CED7B21D7E20D7DB46B1179757 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11433,7 +12003,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_Awake_m294E6A
 		return;
 	}
 }
-// Method Definition Index: 102292
+// Method Definition Index: 102052
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_Start_m13AE5697CCE114BC676D4962236298443E66677E (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11559,7 +12129,7 @@ IL_00c4:
 		return;
 	}
 }
-// Method Definition Index: 102293
+// Method Definition Index: 102053
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_OnDestroy_m3B59A37F2D0CD85CC3F8D9920CA6B43C681B43AA (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11597,7 +12167,7 @@ IL_0016:
 		return;
 	}
 }
-// Method Definition Index: 102294
+// Method Definition Index: 102054
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_LateUpdate_mF925AFFD4B877F2642AD5693E268234A3C8D0925 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11676,7 +12246,7 @@ IL_0060:
 		return;
 	}
 }
-// Method Definition Index: 102295
+// Method Definition Index: 102055
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_OnTransformTweenableVariableUpdated_m8B3C3889CA30F6DE7412981B594DE13AE26B1CAF (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, float3_t4AB5D88249ADB24F69FFD0793E8ED25E1CC3745E ___0_position, const RuntimeMethod* method) 
 {
 	{
@@ -11691,7 +12261,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_OnTransformTw
 		return;
 	}
 }
-// Method Definition Index: 102296
+// Method Definition Index: 102056
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_OnPokeStrengthChanged_m480B681A9BE7B6C71724392FC3368A029EA4CED6 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, float ___0_newStrength, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -11718,7 +12288,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_OnPokeStrengt
 		return;
 	}
 }
-// Method Definition Index: 102297
+// Method Definition Index: 102057
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill_OnPokeStateDataUpdated_m6233708D9CEEA9A7920B821FDBD306F4D7CBFAE6 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, PokeStateData_t87D34716C1C477FC04D9344710D09399FE6F5032 ___0_data, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11905,7 +12475,7 @@ IL_00f6:
 		return;
 	}
 }
-// Method Definition Index: 102298
+// Method Definition Index: 102058
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void XRPokeFollowAffordanceFill__ctor_mAED1746F6E90C5676967671BFBB11E3B7C6B1E98 (XRPokeFollowAffordanceFill_tFE5D1D7BCFD7B83B71C669393AA47EE9804D9599* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12053,11 +12623,11 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 		return L_0;
 	}
 }
-// Method Definition Index: 102143
+// Method Definition Index: 101886
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool HairdryerController_get_IsWorking_mEBF69456B74FA4DBF289B4B8BFCDE8C131B6C011_inline (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:44>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:46>
 		bool L_0 = __this->___isActive;
 		return L_0;
 	}
@@ -12115,11 +12685,11 @@ IL_0040:
 		return L_19;
 	}
 }
-// Method Definition Index: 102142
+// Method Definition Index: 101885
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool HairdryerController_get_IsHot_mDA6C45E640E3CB09ADD40B06BFC99724899CBFB3_inline (HairdryerController_t2F06C724433625F21A2C09F759B5767A15D06086* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:43>
+		//<source_info:C:/Users/Studierende/Documents/eddie/copy/headdryer/Assets/headdryer/HairdryerController.cs:45>
 		bool L_0 = __this->___isHotMode;
 		return L_0;
 	}
@@ -12740,6 +13310,29 @@ IL_0095:
 		return L_31;
 	}
 }
+// Method Definition Index: 53564
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector3_get_magnitude_mF0D6017E90B345F1F52D1CC564C640F1A847AF2D_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Math/Vector3.cs:672>
+		float L_0 = __this->___x;
+		float L_1 = __this->___x;
+		float L_2 = __this->___y;
+		float L_3 = __this->___y;
+		float L_4 = __this->___z;
+		float L_5 = __this->___z;
+		il2cpp_codegen_runtime_class_init_inline(Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
+		double L_6;
+		L_6 = sqrt(((double)((float)il2cpp_codegen_add(((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_0, L_1)), ((float)il2cpp_codegen_multiply(L_2, L_3)))), ((float)il2cpp_codegen_multiply(L_4, L_5))))));
+		return ((float)L_6);
+	}
+}
 // Method Definition Index: 61506
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void float3__ctor_mC61002CD0EC13D7C37D846D021A78C028FB80DB9_inline (float3_t4AB5D88249ADB24F69FFD0793E8ED25E1CC3745E* __this, float ___0_x, float ___1_y, float ___2_z, const RuntimeMethod* method) 
 {
@@ -12907,29 +13500,6 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool XRBaseInteractable_get_isSel
 		//<source_info:./Library/PackageCache/com.unity.xr.interaction.toolkit@63ca3b7ce776/Runtime/Interaction/Interactables/XRBaseInteractable.cs:488>
 		bool L_0 = __this->___U3CisSelectedU3Ek__BackingField;
 		return L_0;
-	}
-}
-// Method Definition Index: 53564
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector3_get_magnitude_mF0D6017E90B345F1F52D1CC564C640F1A847AF2D_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, const RuntimeMethod* method) 
-{
-	static bool s_Il2CppMethodInitialized;
-	if (!s_Il2CppMethodInitialized)
-	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
-		s_Il2CppMethodInitialized = true;
-	}
-	{
-		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Math/Vector3.cs:672>
-		float L_0 = __this->___x;
-		float L_1 = __this->___x;
-		float L_2 = __this->___y;
-		float L_3 = __this->___y;
-		float L_4 = __this->___z;
-		float L_5 = __this->___z;
-		il2cpp_codegen_runtime_class_init_inline(Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
-		double L_6;
-		L_6 = sqrt(((double)((float)il2cpp_codegen_add(((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_0, L_1)), ((float)il2cpp_codegen_multiply(L_2, L_3)))), ((float)il2cpp_codegen_multiply(L_4, L_5))))));
-		return ((float)L_6);
 	}
 }
 // Method Definition Index: 53553

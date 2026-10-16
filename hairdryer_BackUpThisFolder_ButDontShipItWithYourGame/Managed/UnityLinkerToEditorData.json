@@ -1060,7 +1060,9 @@
           },
           {
             "name": "CapsuleCollider",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/barbershop.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -1094,17 +1096,13 @@
           },
           {
             "name": "Rigidbody",
-            "scenes": [
-              "Assets/Scenes/barbershop.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
           {
             "name": "SphereCollider",
-            "scenes": [
-              "Assets/Scenes/barbershop.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
