@@ -62,6 +62,9 @@ public class HairdryerController : MonoBehaviour
         {
             audioSource.loop = true;
             audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0f; // Force 2D sound for Meta Link compatibility
+            audioSource.mute = false;
+            audioSource.volume = volume;
         }
 
         UpdateParticleColors();
@@ -115,9 +118,7 @@ public class HairdryerController : MonoBehaviour
             {
                 if (triggerHoldTime < 0.5f && !isMenuOpen)
                 {
-                    isActive = true;
                     SetMode(!isHotMode);
-                    UpdateParticleAndAudioState();
                 }
                 triggerHoldTime = 0f;
             }
