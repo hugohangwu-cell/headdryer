@@ -68,6 +68,7 @@ public class HairdryerController : MonoBehaviour
         }
 
         UpdateParticleColors();
+        isActive = false; // Force OFF at start
         SetMode(true); // hot initial (pointing straight)
         wasActive = isActive;
         UpdateParticleAndAudioState(); // state for particle and audio
@@ -208,22 +209,32 @@ public class HairdryerController : MonoBehaviour
                 audioSource.PlayOneShot(startupClip, volume);
             }
 
-            // Manage loop sound - always ensure it's playing when active
-            if (loopClip != null)
+            // Manage loop sound
+            if (loopClip != null && loopClip.loadState == AudioDataLoadState.Loaded)
             {
-                // Set the clip if it's not already set
+                // Only change clip if different
                 if (audioSource.clip != loopClip)
                 {
                     audioSource.Stop();
                     audioSource.clip = loopClip;
                     audioSource.loop = true;
                 }
-                // Start playing if not already
+                
+                // Ensure AudioSource is enabled and not muted
+                audioSource.enabled = true;
+                audioSource.mute = false;
+                audioSource.volume = volume;
+                
+                // Force play if not already playing
                 if (!audioSource.isPlaying)
                 {
-                    audioSource.volume = volume;
                     audioSource.Play();
+                    UnityEngine.Debug.Log("Loop sound started");
                 }
+            }
+            else if (loopClip != null && loopClip.loadState != AudioDataLoadState.Loaded)
+            {
+                UnityEngine.Debug.LogWarning("Loop clip not loaded: " + loopClip.name + " state: " + loopClip.loadState);
             }
         }
         else
