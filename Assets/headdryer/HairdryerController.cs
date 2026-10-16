@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.XR;
@@ -25,11 +26,12 @@ public class HairdryerController : MonoBehaviour
 
     [Header("Audio Effects")]
     public AudioSource audioSource;
-    public AudioClip startupClip;
     public AudioClip loopClip;
-    public AudioClip shutdownClip;
+    public AudioClip clickClip;
     [Range(0f, 1f)]
     public float volume = 0.8f;
+    [Range(0f, 2f)]
+    public float fadeDuration = 0.3f;
 
     [Header("State")]
     public bool isHotMode = false;
@@ -50,7 +52,6 @@ public class HairdryerController : MonoBehaviour
     private bool isMenuOpen = false;
     private bool menuActionTriggered = false;
     private Quaternion initialRootRotation;
-    private bool wasActive = false;
 
     void Start()
     {
@@ -70,7 +71,6 @@ public class HairdryerController : MonoBehaviour
         UpdateParticleColors();
         isActive = false; // Force OFF at start
         SetMode(true); // hot initial (pointing straight)
-        wasActive = isActive;
         UpdateParticleAndAudioState(); // state for particle and audio
 
         if (colorMenuUI != null)
@@ -92,8 +92,12 @@ public class HairdryerController : MonoBehaviour
             if (gripPressed && !gripPressedLastFrame)
             {
                 isActive = !isActive; 
+                if (clickClip != null)
+                {
+                    audioSource.PlayOneShot(clickClip, volume);
+                }
                 UpdateParticleAndAudioState();
-                UnityEngine.Debug.Log($"{gameObject.name} state: {(isActive ? "sart" : "stop")}");
+                UnityEngine.Debug.Log($"{gameObject.name} state: {(isActive ? "start" : "stop")}");
             }
             gripPressedLastFrame = gripPressed;
         }
@@ -198,57 +202,67 @@ public class HairdryerController : MonoBehaviour
             if (coldParticles != null) coldParticles.Stop();
         }
 
-        // audio control
-        if (audioSource == null) return;
+        // audio control - simplified: just loop with fade
+        if (audioSource == null || loopClip == null) return;
 
         if (isActive)
         {
-            // Play startup sound when transitioning from inactive to active
-            if (!wasActive && startupClip != null)
+            if (audioSource.clip != loopClip)
             {
-                audioSource.PlayOneShot(startupClip, volume);
+                audioSource.Stop();
+                audioSource.clip = loopClip;
+                audioSource.loop = true;
+                audioSource.volume = 0f; // Start at 0 for fade in
             }
-
-            // Manage loop sound
-            if (loopClip != null && loopClip.loadState == AudioDataLoadState.Loaded)
+            if (!audioSource.isPlaying)
             {
-                // Only change clip if different
-                if (audioSource.clip != loopClip)
-                {
-                    audioSource.Stop();
-                    audioSource.clip = loopClip;
-                    audioSource.loop = true;
-                }
-                
-                // Ensure AudioSource is enabled and not muted
                 audioSource.enabled = true;
                 audioSource.mute = false;
-                audioSource.volume = volume;
-                
-                // Force play if not already playing
-                if (!audioSource.isPlaying)
-                {
-                    audioSource.Play();
-                    UnityEngine.Debug.Log("Loop sound started");
-                }
-            }
-            else if (loopClip != null && loopClip.loadState != AudioDataLoadState.Loaded)
-            {
-                UnityEngine.Debug.LogWarning("Loop clip not loaded: " + loopClip.name + " state: " + loopClip.loadState);
+                audioSource.Play();
+                StartCoroutine(FadeIn());
             }
         }
         else
         {
-            // Play shutdown sound when transitioning from active to inactive
-            if (wasActive && shutdownClip != null)
+            if (audioSource.isPlaying)
             {
-                audioSource.PlayOneShot(shutdownClip, volume);
+                StartCoroutine(FadeOut());
             }
+        }
+    }
 
-            audioSource.Stop();
+    IEnumerator FadeIn()
+    {
+        float startVolume = 0f;
+        float endVolume = volume;
+        float elapsed = 0f;
+
+        audioSource.volume = startVolume;
+
+        while (elapsed < fadeDuration && isActive)
+        {
+            audioSource.volume = Mathf.Lerp(startVolume, endVolume, elapsed / fadeDuration);
+            elapsed += Time.deltaTime;
+            yield return null;
         }
 
-        wasActive = isActive;
+        audioSource.volume = endVolume;
+    }
+
+    IEnumerator FadeOut()
+    {
+        float startVolume = audioSource.volume;
+        float elapsed = 0f;
+
+        while (elapsed < fadeDuration && !isActive)
+        {
+            audioSource.volume = Mathf.Lerp(startVolume, 0f, elapsed / fadeDuration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        audioSource.Stop();
+        audioSource.volume = startVolume; // Reset for next use
     }
 
     public void SetHotColor(Color newColor)
