@@ -1,0 +1,5 @@
+C:/Users/Studierende/Documents/eddie/copy/headdryer/.utmp/RelWithDebInfo/3c495a3w/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/Studierende/Documents/eddie/copy/headdryer/.utmp/RelWithDebInfo/3c495a3w/arm64-v8a/CMakeFiles/rebuild_cache.dir
+C:/Users/Studierende/Documents/eddie/copy/headdryer/.utmp/RelWithDebInfo/3c495a3w/arm64-v8a/GameActivity/CMakeFiles/game.dir
+C:/Users/Studierende/Documents/eddie/copy/headdryer/.utmp/RelWithDebInfo/3c495a3w/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+C:/Users/Studierende/Documents/eddie/copy/headdryer/.utmp/RelWithDebInfo/3c495a3w/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,2 @@
+C:\Users\Studierende\Documents\eddie\copy\headdryer\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+C:\Users\Studierende\Documents\eddie\copy\headdryer\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt
