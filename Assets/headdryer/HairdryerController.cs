@@ -65,7 +65,7 @@ public class HairdryerController : MonoBehaviour
         }
 
         UpdateParticleColors();
-        SetMode(false); // cold initial
+        SetMode(true); // hot initial (pointing straight)
         wasActive = isActive;
         UpdateParticleAndAudioState(); // state for particle and audio
 
@@ -115,7 +115,9 @@ public class HairdryerController : MonoBehaviour
             {
                 if (triggerHoldTime < 0.5f && !isMenuOpen)
                 {
+                    isActive = true;
                     SetMode(!isHotMode);
+                    UpdateParticleAndAudioState();
                 }
                 triggerHoldTime = 0f;
             }
