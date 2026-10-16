@@ -33,7 +33,7 @@ public class HairdryerController : MonoBehaviour
 
     [Header("State")]
     public bool isHotMode = false;
-    public bool isActive = true;   // check is work or not
+    public bool isActive = false;   // check is work or not
 
     [Header("Custom Colors")]
     public Color hotColor = new Color(1f, 0.2f, 0f);
