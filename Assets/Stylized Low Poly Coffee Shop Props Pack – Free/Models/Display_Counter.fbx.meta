@@ -1,7 +1,14 @@
 fileFormatVersion: 2
 guid: c0708a022ce423548aa83aba58d070a0
+AssetOrigin:
+  serializedVersion: 1
+  productId: 368786
+  packageName: "Stylized Low Poly Coffee Shop Props Pack \u2013 Free"
+  packageVersion: 1.0
+  assetPath: "Assets/Stylized Low Poly Coffee Shop Props Pack \u2013 Free/Models/Display_Counter.fbx"
+  uploadId: 885420
 ModelImporter:
-  serializedVersion: 24200
+  serializedVersion: 24300
   internalIDToNameTable: []
   externalObjects:
   - first:
@@ -19,6 +26,7 @@ ModelImporter:
     materialName: 0
     materialSearch: 1
     materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -40,7 +48,7 @@ ModelImporter:
     extraExposedTransformPaths: []
     extraUserProperties: []
     clipAnimations: []
-    isReadable: 0
+    isReadable: 1
   meshes:
     lODScreenPercentages: []
     globalScale: 1
@@ -118,10 +126,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 368786
-  packageName: "Stylized Low Poly Coffee Shop Props Pack \u2013 Free"
-  packageVersion: 1.0
-  assetPath: "Assets/Stylized Low Poly Coffee Shop Props Pack \u2013 Free/Models/Display_Counter.fbx"
-  uploadId: 885420
