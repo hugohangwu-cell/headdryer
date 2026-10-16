@@ -10,9 +10,9 @@ public class MeshColorController : MonoBehaviour
 
     [Header("Effect Settings")]
     public float baseRadius = 0.3f;
-    public float maxSpeedMultiplier = 5f; // 混合速度
+    public float maxSpeedMultiplier = 5f; // mix speed
     public float minSpeedMultiplier = 1f;
-    public int updateInterval = 1;        // 建议改为1，因为颜色混合需要更顺滑
+    public int updateInterval = 1;        
 
     private Mesh mesh;
     private Vector3[] vertices;
@@ -27,7 +27,7 @@ public class MeshColorController : MonoBehaviour
         vertices = mesh.vertices;
         int vertexCount = vertices.Length;
 
-        // 初始颜色：全白
+        // color initial white
         colors = new Color32[vertexCount];
         for (int i = 0; i < vertexCount; i++) colors[i] = new Color32(255, 255, 255, 255);
         mesh.colors32 = colors;
@@ -45,9 +45,9 @@ public class MeshColorController : MonoBehaviour
         {
             Vector3 vertexWorldPos = transform.TransformPoint(vertices[i]);
 
-            // 每一帧开始，我们找出所有吹向该顶点的风，并计算它们混合后的目标颜色和强度
+            // At the beginning of each frame, we identify all winds blowing toward the vertex and calculate the resulting blended target color and intensity.
             float totalInfluence = 0f;
-            Color mixedColor = new Color(0, 0, 0, 0); // 用于累积颜色
+            Color mixedColor = new Color(0, 0, 0, 0); // Used for accumulating color
 
             foreach (var dryer in dryers)
             {
@@ -61,26 +61,26 @@ public class MeshColorController : MonoBehaviour
                 if (dist <= influenceRadius)
                 {
                     float intensity = 1f - (dist / influenceRadius);
-                    intensity = intensity * intensity; // 越近越强
+                    intensity = intensity * intensity; // closer stronger
 
-                    // 选择当前吹风机的颜色
+                    // choose color
                     Color targetColor = dryer.IsHot ? dryer.hotColor : dryer.coldColor;
 
-                    // 叠加颜色（简单加权平均）
+                    // mixed color
                     mixedColor += targetColor * intensity;
                     totalInfluence += intensity;
                 }
             }
 
-            // 如果有风影响到了这个顶点
+            // if wind influence this point
             if (totalInfluence > 0.001f)
             {
-                // 归一化混合颜色
+                // mixed color
                 mixedColor /= totalInfluence;
-                // 根据总风力决定混合速度
+                // mixed speed
                 float blendFactor = Mathf.Clamp01(totalInfluence * Time.deltaTime * maxSpeedMultiplier);
 
-                // 当前颜色向混合颜色插值
+                // mixed color
                 colors[i] = Color32.Lerp(colors[i], mixedColor, blendFactor);
                 changed = true;
             }

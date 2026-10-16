@@ -5,10 +5,10 @@ using static System.Net.Mime.MediaTypeNames;
 
 public class ColorMenuButton : MonoBehaviour
 {
-    public HairdryerController targetDryer; // 把这把吹风机拖进来
-    public bool isHotColorButton = true;    // 这个按钮是调热风还是冷风
-    public Color buttonColor = Color.red;   // 这个按钮代表的颜色
-    public UnityEngine.UI.Text feedbackText;               // 可选：拖一个文字UI进来显示“已选中”
+    public HairdryerController targetDryer; // headdryer
+    public bool isHotColorButton = true;    // hot or cold
+    public Color buttonColor = Color.red;   // button color
+    public UnityEngine.UI.Text feedbackText;
 
     private UnityEngine.UI.Button button;
     private UnityEngine.UI.Image image;
@@ -21,7 +21,7 @@ public class ColorMenuButton : MonoBehaviour
         if (image != null) image.color = buttonColor;
         if (button != null) button.onClick.AddListener(OnClick);
 
-        if (feedbackText != null) feedbackText.text = ""; // 清空初始文字
+        if (feedbackText != null) feedbackText.text = ""; // delete text
     }
 
     void OnClick()
@@ -39,7 +39,7 @@ public class ColorMenuButton : MonoBehaviour
         else
             targetDryer.SetColdColor(buttonColor);
 
-        // 视觉反馈：让按钮闪一下白，并在文字上提示
+        // feedback
         if (feedbackText != null)
             feedbackText.text = $"already chosse: {gameObject.name}";
 
