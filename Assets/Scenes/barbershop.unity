@@ -797,6 +797,135 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 167902790}
   m_CullTransparentMesh: 1
+--- !u!1 &180920448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 180920449}
+  - component: {fileID: 180920450}
+  m_Layer: 0
+  m_Name: Dryer_Audio_l
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &180920449
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180920448}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.8660255, z: -0, w: 0.49999982}
+  m_LocalPosition: {x: -2.4245749, y: -1.7213997, z: 0.53684545}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 604265046}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &180920450
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180920448}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &191053093
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8765,7 +8894,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a7134f3e4195d56459b8173f1a37b422, type: 3}
       propertyPath: m_Name
-      value: hairdryer
+      value: hairdryer_L
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -8784,6 +8913,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: a7134f3e4195d56459b8173f1a37b422, type: 3}
       insertIndex: -1
       addedObject: {fileID: 389798889}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: a7134f3e4195d56459b8173f1a37b422, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 180920449}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a7134f3e4195d56459b8173f1a37b422, type: 3}
       insertIndex: -1
@@ -8822,10 +8954,10 @@ MonoBehaviour:
   coldColorPanel: {fileID: 335822660}
   menuDistance: 0.5
   menuVerticalOffset: -0.1
-  audioSource: {fileID: 0}
-  startupClip: {fileID: 0}
-  loopClip: {fileID: 0}
-  shutdownClip: {fileID: 0}
+  audioSource: {fileID: 180920450}
+  startupClip: {fileID: 8300000, guid: 71e425e23b8c341bc8f91ee42eb420f0, type: 3}
+  loopClip: {fileID: 8300000, guid: 2379ca7ba30794d5e835407a8ba92b3f, type: 3}
+  shutdownClip: {fileID: 8300000, guid: f2c52e8cedf634bf7b35c6ace3fe9543, type: 3}
   volume: 0.8
   isHotMode: 1
   isActive: 1
@@ -10046,7 +10178,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a7134f3e4195d56459b8173f1a37b422, type: 3}
       propertyPath: m_Name
-      value: hairdryer
+      value: hairdryer_R
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -10110,7 +10242,7 @@ MonoBehaviour:
   startupClip: {fileID: 8300000, guid: 71e425e23b8c341bc8f91ee42eb420f0, type: 3}
   loopClip: {fileID: 8300000, guid: 2379ca7ba30794d5e835407a8ba92b3f, type: 3}
   shutdownClip: {fileID: 8300000, guid: f2c52e8cedf634bf7b35c6ace3fe9543, type: 3}
-  volume: 1
+  volume: 0.8
   isHotMode: 1
   isActive: 1
   hotColor: {r: 1, g: 0.2, b: 0, a: 1}
@@ -24929,7 +25061,7 @@ GameObject:
   - component: {fileID: 1777511831}
   - component: {fileID: 1777511830}
   m_Layer: 0
-  m_Name: Dryer_Audio
+  m_Name: Dryer_Audio_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

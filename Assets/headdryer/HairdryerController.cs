@@ -208,14 +208,19 @@ public class HairdryerController : MonoBehaviour
                 audioSource.PlayOneShot(startupClip, volume);
             }
 
-            // Manage loop sound
+            // Manage loop sound - always ensure it's playing when active
             if (loopClip != null)
             {
-                if (audioSource.clip != loopClip || !audioSource.isPlaying)
+                // Set the clip if it's not already set
+                if (audioSource.clip != loopClip)
                 {
                     audioSource.Stop();
                     audioSource.clip = loopClip;
                     audioSource.loop = true;
+                }
+                // Start playing if not already
+                if (!audioSource.isPlaying)
+                {
                     audioSource.volume = volume;
                     audioSource.Play();
                 }
