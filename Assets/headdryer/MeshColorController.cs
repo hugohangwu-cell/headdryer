@@ -22,7 +22,7 @@ public class MeshColorController : MonoBehaviour
     void Start()
     {
         mesh = GetComponent<MeshFilter>().mesh;
-        if (!mesh.isReadable) { UnityEngine.Debug.LogError("Mesh不可读！", this); enabled = false; return; }
+        if (!mesh.isReadable) { UnityEngine.Debug.LogError("Mesh is not readable！", this); enabled = false; return; }
 
         vertices = mesh.vertices;
         int vertexCount = vertices.Length;
@@ -52,6 +52,8 @@ public class MeshColorController : MonoBehaviour
             foreach (var dryer in dryers)
             {
                 if (dryer == null || dryer.CurrentNozzle == null) continue;
+                if (!dryer.IsWorking) continue; // if head dryer no work skip
+
 
                 float dist = Vector3.Distance(vertexWorldPos, dryer.CurrentNozzle.position);
                 float t = Mathf.Clamp01(dist / baseRadius);

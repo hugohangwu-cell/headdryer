@@ -85,7 +85,7 @@ public class HairWindController : MonoBehaviour
             foreach (var dryer in dryers)
             {
                 if (dryer == null || dryer.CurrentNozzle == null) continue;
-
+                if (!dryer.IsWorking) continue; // if headdryer no work skip it
                 Vector3 nozzleWorldPos = dryer.CurrentNozzle.position;
                 float dist = Vector3.Distance(vertexWorldPos, nozzleWorldPos);
 

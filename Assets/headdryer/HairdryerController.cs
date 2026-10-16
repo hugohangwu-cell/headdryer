@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.XR;
 
@@ -14,23 +15,24 @@ public class HairdryerController : MonoBehaviour
     public ParticleSystem coldParticles;
 
     [Header("Menu UI")]
-    public GameObject colorMenuUI;       // color menu
-    public GameObject hotColorPanel;     // panel hot
-    public GameObject coldColorPanel;    // panel cold
+    public GameObject colorMenuUI;
+    public GameObject hotColorPanel;
+    public GameObject coldColorPanel;
 
     [Header("Menu Settings")]
     public float menuDistance = 0.5f;
     public float menuVerticalOffset = -0.1f;
 
     [Header("Audio Effects")]
-    public AudioSource audioSource;      // audio component
-    public AudioClip hotAirClip;         // hot audio
-    public AudioClip coldAirClip;        // cold audio
+    public AudioSource audioSource;
+    public AudioClip hotAirClip;
+    public AudioClip coldAirClip;
     [Range(0f, 1f)]
-    public float volume = 0.8f;          // audio strength
+    public float volume = 0.8f;
 
     [Header("State")]
     public bool isHotMode = false;
+    public bool isActive = true;   // check is work or not
 
     [Header("Custom Colors")]
     public Color hotColor = new Color(1f, 0.2f, 0f);
@@ -38,9 +40,11 @@ public class HairdryerController : MonoBehaviour
 
     public Transform CurrentNozzle => isHotMode ? hotNozzle : coldNozzle;
     public bool IsHot => isHotMode;
+    public bool IsWorking => isActive;
 
     private InputDevice handDevice;
     private bool triggerPressedLastFrame = false;
+    private bool gripPressedLastFrame = false;
     private float triggerHoldTime = 0f;
     private bool isMenuOpen = false;
     private bool menuActionTriggered = false;
@@ -54,12 +58,13 @@ public class HairdryerController : MonoBehaviour
 
         if (audioSource != null)
         {
-            audioSource.loop = true; // loop
+            audioSource.loop = true;
             audioSource.playOnAwake = false;
         }
 
         UpdateParticleColors();
-        SetMode(false); // initial cold
+        SetMode(false); // cold initial
+        UpdateParticleAndAudioState(); // state for particle and audio
 
         if (colorMenuUI != null)
         {
@@ -74,14 +79,27 @@ public class HairdryerController : MonoBehaviour
         if (!handDevice.isValid) handDevice = InputDevices.GetDeviceAtXRNode(node);
         if (!handDevice.isValid) return;
 
+        //control stop/start
+        if (handDevice.TryGetFeatureValue(CommonUsages.gripButton, out bool gripPressed))
+        {
+            if (gripPressed && !gripPressedLastFrame)
+            {
+                isActive = !isActive; 
+                UpdateParticleAndAudioState();
+                UnityEngine.Debug.Log($"{gameObject.name} state: {(isActive ? "sart" : "stop")}");
+            }
+            gripPressedLastFrame = gripPressed;
+        }
+
+        // control change mode and menu
         if (handDevice.TryGetFeatureValue(CommonUsages.triggerButton, out bool pressed))
         {
-            if (pressed && !triggerPressedLastFrame) // press
+            if (pressed && !triggerPressedLastFrame)
             {
                 triggerHoldTime = 0f;
                 menuActionTriggered = false;
             }
-            else if (pressed && triggerPressedLastFrame) // long press
+            else if (pressed && triggerPressedLastFrame)
             {
                 triggerHoldTime += Time.deltaTime;
                 if (triggerHoldTime > 0.5f && !menuActionTriggered)
@@ -90,7 +108,7 @@ public class HairdryerController : MonoBehaviour
                     ToggleMenu(!isMenuOpen);
                 }
             }
-            else if (!pressed && triggerPressedLastFrame) // no press
+            else if (!pressed && triggerPressedLastFrame)
             {
                 if (triggerHoldTime < 0.5f && !isMenuOpen)
                 {
@@ -145,42 +163,54 @@ public class HairdryerController : MonoBehaviour
         if (dryerRoot != null)
             dryerRoot.localRotation = hot ? initialRootRotation : initialRootRotation * Quaternion.Euler(0, 180, 0);
 
-        if (hot)
-        {
-            if (coldParticles != null) coldParticles.Stop();
-            if (hotParticles != null) hotParticles.Play();
-        }
-        else
-        {
-            if (hotParticles != null) hotParticles.Stop();
-            if (coldParticles != null) coldParticles.Play();
-        }
-
-        // change audio
-        PlayAudio(hot);
+        UpdateParticleAndAudioState(); // update state
 
         if (isMenuOpen) UpdateMenuUI();
     }
 
-    void PlayAudio(bool hot)
+    // control stop and start for particle and audio
+    void UpdateParticleAndAudioState()
     {
-        if (audioSource == null) return;
-
-        AudioClip targetClip = hot ? hotAirClip : coldAirClip;
-
-        
-        if (audioSource.clip == targetClip && audioSource.isPlaying) return;
-
-        if (targetClip != null)
+        // particle control
+        if (isActive)
         {
-            audioSource.Stop();
-            audioSource.clip = targetClip;
-            audioSource.volume = volume;
-            audioSource.Play();
+            if (isHotMode)
+            {
+                if (coldParticles != null) coldParticles.Stop();
+                if (hotParticles != null) hotParticles.Play();
+            }
+            else
+            {
+                if (hotParticles != null) hotParticles.Stop();
+                if (coldParticles != null) coldParticles.Play();
+            }
         }
         else
         {
-            audioSource.Stop(); // stop audio
+            if (hotParticles != null) hotParticles.Stop();
+            if (coldParticles != null) coldParticles.Stop();
+        }
+
+        // audio control
+        if (audioSource == null) return;
+
+        if (isActive)
+        {
+            AudioClip targetClip = isHotMode ? hotAirClip : coldAirClip;
+            if (targetClip != null)
+            {
+                if (audioSource.clip != targetClip || !audioSource.isPlaying)
+                {
+                    audioSource.Stop();
+                    audioSource.clip = targetClip;
+                    audioSource.volume = volume;
+                    audioSource.Play();
+                }
+            }
+        }
+        else
+        {
+            audioSource.Stop();
         }
     }
 
